@@ -23,7 +23,7 @@ export const translations = {
       
       // Top Section
       newsletter: 'Stay Updated',
-      newsletterDesc: 'Subscribe to our newsletter for the latest news and events',
+      newsletterDesc: 'Subscribe to our SNS for the latest news and events',
       follow: 'Follow Us',
       
       // Bottom Section
@@ -77,7 +77,7 @@ export const translations = {
       
       // Top Section
       newsletter: 'Mantente Actualizado',
-      newsletterDesc: 'Suscríbete a nuestro boletín para las últimas noticias y eventos',
+      newsletterDesc: 'Suscríbete a nuestro SNS para las últimas noticias y eventos',
       follow: 'Síguenos',
       
       // Bottom Section

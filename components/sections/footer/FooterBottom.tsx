@@ -47,13 +47,13 @@ export function FooterBottom() {
             </h5>
             <div className="text-sm text-gray-400 leading-relaxed space-y-6">
               <div>
-                <div className="font-montserrat font-semibold text-white text-xs mb-2">Madrid</div>
+                <div className="font-montserrat font-semibold text-xs mb-2">Madrid</div>
                 <div className="text-xs">C/ Serrano 41, 4ª planta</div>
                 <div className="text-xs">28001 Madrid, Spain</div>
                 <a href="tel:+34911234567" className="text-xs text-naranja-icc hover:text-white transition-colors">+34 91 123 4567</a>
               </div>
               <div>
-                <div className="font-montserrat font-semibold text-white text-xs mb-2">Mumbai</div>
+                <div className="font-montserrat font-semibold text-xs mb-2">Mumbai</div>
                 <div className="text-xs">Nariman Point, 14th Floor</div>
                 <div className="text-xs">Mumbai 400 021, India</div>
                 <a href="tel:+912267890123" className="text-xs text-naranja-icc hover:text-white transition-colors">+91 22 6789 0123</a>
