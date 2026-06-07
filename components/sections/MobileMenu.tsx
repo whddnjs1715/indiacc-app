@@ -34,7 +34,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </li>
             <li>
               <Link 
-                href="/about" 
+                href="/about-us" 
                 onClick={onClose}
                 className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
               >

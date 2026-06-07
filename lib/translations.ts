@@ -18,6 +18,18 @@ export const translations = {
       name: 'IndChamSpain',
       sub: 'India · Spain Chamber of Commerce',
     },
+    about: {
+      logo: 'About Us'
+    },
+    events: {
+      logo: 'Events'
+    },
+    members: {
+      logo: 'Member'
+    },
+    membership: {
+      logo: 'Membership'
+    },
     footer: {
       about: 'The official bilateral chamber facilitating trade and investment between India and Spain since 2006. Member of the World Chambers Federation.',
       
@@ -71,6 +83,18 @@ export const translations = {
     logo: {
       name: 'IndChamSpain',
       sub: 'Cámara de Comercio India · España',
+    },
+    about: {
+      logo: 'Sobre nosotros'
+    },
+    events: {
+      logo: 'Eventos'
+    },
+    members: {
+      logo: 'Socios'
+    },
+    membership: {
+      logo: 'Membresía'
     },
     footer: {
       about: 'La cámara bilateral oficial que facilita el comercio y la inversión entre India y España desde 2006. Miembro de la Federación Mundial de Cámaras.',

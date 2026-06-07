@@ -7,6 +7,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'indospanishcc.org',
       },
+      {
+        protocol: 'https',
+        hostname: '*.amchamspain.com', 
+      },
+      {
+        protocol: 'https',
+        hostname: 'amchamspain.com',
+      },
     ],
   },
 };
