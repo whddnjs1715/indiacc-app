@@ -1,35 +1,58 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useLanguage } from '@/context/LanguageContext'
+import { getHeroSlides, urlFor } from '@/lib/sanity'
 import Image from 'next/image'
 
-export function HeroSection() {
-  const [currentSlide, setCurrentSlide] = useState(0)
+interface Slide {
+  title: string
+  titleEs: string
+  subtitle: string
+  subtitleEs: string
+  image: any
+}
 
-  const slides = [
-    {
-      title: 'Connecting India & Spain',
-      subtitle: 'Building bridges for trade and investment',
-      image: 'https://indospanishcc.org/wp-content/uploads/2022/07/Christmas-lunch-2018_9.jpg',
-    },
-    {
-      title: 'Global Network',
-      subtitle: 'Join thousands of business leaders',
-      image: '',
-    },
-    {
-      title: 'Opportunities Await',
-      subtitle: 'Expand your business across continents',
-      image: '',
-    },
-  ]
+export function HeroSection() {
+  const { language } = useLanguage()
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [slides, setSlides] = useState<Slide[]>([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    const fetchSlides = async () => {
+      try {
+        const data = await getHeroSlides()
+        if (data?.slides) {
+          setSlides(data.slides)
+        }
+      } catch (error) {
+        console.error('Failed to fetch hero slides:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchSlides()
+  }, [])
+
+  useEffect(() => {
+    if (slides.length === 0) return
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length)
     }, 10000)
+
     return () => clearInterval(interval)
   }, [slides.length])
+
+  if (loading || slides.length === 0) {
+    return <div className="h-[70vh] bg-gray-200" />
+  }
+
+  const currentSlideData = slides[currentSlide]
+  const title = language === 'es' ? currentSlideData.titleEs : currentSlideData.title
+  const subtitle = language === 'es' ? currentSlideData.subtitleEs : currentSlideData.subtitle
 
   return (
      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
@@ -44,7 +67,7 @@ export function HeroSection() {
             {
               slide.image ? 
               <Image
-                src={slide.image}
+                src={urlFor(slide.image).url()}
                 alt={slide.title}
                 fill
                 className="object-cover"
@@ -59,10 +82,10 @@ export function HeroSection() {
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {slides[currentSlide].title}
+            {title}
           </h1>
           <p className="font-open-sans text-lg md:text-2xl text-gray-200 mb-8 max-w-2xl">
-            {slides[currentSlide].subtitle}
+            {subtitle}
           </p>
           <button className="px-8 py-3 md:px-12 md:py-4 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg">
             Get Started

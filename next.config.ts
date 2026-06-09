@@ -5,6 +5,10 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'cdn.sanity.io',  // ← 이 줄 추가!
+      },
+      {
+        protocol: 'https',
         hostname: 'indospanishcc.org',
       },
       {
