@@ -41,7 +41,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 flex-shrink-0">
             <Image 
-              src="/indspain-india-logo.png" 
+              src="/Logo.jpg" 
               alt="IndSpain Chamber" 
               width={60} 
               height={60}

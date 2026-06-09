@@ -1,5 +1,5 @@
-import { Mebership } from '@/components/pages/membership'
+import { Membership } from '@/components/pages/membership'
 
 export default function Events() {
-  return <Mebership />
+  return <Membership />
 }

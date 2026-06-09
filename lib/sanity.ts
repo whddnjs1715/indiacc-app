@@ -1,0 +1,77 @@
+import { createClient } from '@sanity/client'
+import imageUrlBuilder from '@sanity/image-url'
+
+export const client = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  apiVersion: '2024-01-01',
+  useCdn: true,
+})
+
+const builder = imageUrlBuilder(client)
+export const urlFor = (source: any) => builder.image(source)
+
+export async function getHeroSlides() {
+  return await client.fetch(`
+    *[_type == "hero"][0] {
+      slides[] {
+        title,
+        titleEs,
+        subtitle,
+        subtitleEs,
+        image,
+      }
+    }
+  `)
+}
+
+export async function getDocumentsByCategory(category: string) {
+  return await client.fetch(`
+    *[_type == "downloadDocument" && category == $category] {
+      _id,
+      title,
+      titleEs,
+      description,
+      descriptionEs,
+      category,
+      fileSize,
+      file {
+        asset -> {
+          url
+        }
+      }
+    }
+  `, { category })
+}
+
+
+export async function getAllDocuments() {
+  return await client.fetch(`
+    *[_type == "downloadDocument"] {
+      _id,
+      title,
+      titleEs,
+      description,
+      descriptionEs,
+      category,
+      fileSize,
+      file {
+        asset -> {
+          url
+        }
+      }
+    }
+  `)
+}
+
+export async function getEvents() {
+  return await client.fetch(`*[_type == "event"]`)
+}
+
+export async function getAbout() {
+  return await client.fetch(`*[_type == "about"][0]`)
+}
+
+export async function getMembers() {
+  return await client.fetch(`*[_type == "member"]`)
+}
