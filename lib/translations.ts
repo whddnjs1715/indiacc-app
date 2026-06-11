@@ -4,6 +4,7 @@ export const translations = {
       contact: 'Contact',
       resources: 'Resources',
       faq: 'FAQ',
+      btn: 'BECOME A MEMBER'
     },
     nav: {
       home: 'Home',
@@ -70,6 +71,7 @@ export const translations = {
       contact: 'Contacto',
       resources: 'Recursos',
       faq: 'Preguntas frecuentes',
+      btn: 'HAZTE SOCIO'
     },
     nav: {
       home: 'Inicio',

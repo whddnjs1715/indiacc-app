@@ -87,9 +87,6 @@ export function HeroSection() {
           <p className="font-open-sans text-lg md:text-2xl text-gray-200 mb-8 max-w-2xl">
             {subtitle}
           </p>
-          <button className="px-8 py-3 md:px-12 md:py-4 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg">
-            Get Started
-          </button>
         </div>
     
         {/* Slide Indicators */}
