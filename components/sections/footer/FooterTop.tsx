@@ -34,14 +34,6 @@ export function FooterTop() {
                 className="w-10 h-10 border border-white-500 flex items-center justify-center text-sm hover:bg-naranja-icc hover:border-naranja-icc transition-colors rounded">
                 in
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
-                className="w-10 h-10 border border-white-500 flex items-center justify-center text-sm hover:bg-naranja-icc hover:border-naranja-icc transition-colors rounded">
-                ▶
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-                className="w-10 h-10 border border-white-500 flex items-center justify-center text-sm hover:bg-naranja-icc hover:border-naranja-icc transition-colors rounded">
-                𝕏
-              </a>
             </div>
           </div>
         </div>

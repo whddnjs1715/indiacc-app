@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 
 interface MobileMenuProps {
@@ -9,9 +10,48 @@ interface MobileMenuProps {
 }
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const [expandedMenu, setExpandedMenu] = useState<string | null>(null)
 
   if (!isOpen) return null
+
+  const toggleMenu = (menu: string) => {
+    setExpandedMenu(expandedMenu === menu ? null : menu)
+  }
+
+  const MenuLink = ({ href, label }: { href: string; label: string }) => (
+    <Link
+      href={href}
+      onClick={onClose}
+      className="text-2xl md:text-xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
+    >
+      {label}
+    </Link>
+  )
+
+  const MenuButton = ({ label, submenu, children }: { label: string; submenu: string; children: React.ReactNode }) => {
+    const isActive = expandedMenu === submenu
+
+    return (
+      <div>
+        <button
+          onClick={() => toggleMenu(submenu)}
+          className={`text-4xl md:text-5xl font-montserrat font-bold w-full transition-colors ${
+            isActive ? 'text-naranja-icc' : 'text-white hover:text-naranja-icc'
+          }`}
+        >
+          {label}
+        </button>
+
+        {/* Submenu */}
+        {isActive && (
+          <div className="mt-6 space-y-4 text-center flex flex-col gap-4 w-full">
+            {children}
+          </div>
+        )}
+      </div>
+    )
+  }
 
   return (
     <>
@@ -23,51 +63,58 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <div className="relative h-full flex flex-col justify-center items-center px-6 md:px-12 py-20">
           {/* Navigation Links */}
           <ul className="space-y-8 text-center w-full">
+            
+            {/* Home */}
             <li>
               <Link 
                 href="/" 
                 onClick={onClose}
                 className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
               >
-                {t('nav.home')}
+                {language === 'es' ? 'Inicio' : 'Home'}
               </Link>
             </li>
+
+            {/* About ICC with Submenu */}
             <li>
-              <Link 
-                href="/about-us" 
-                onClick={onClose}
-                className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
-              >
-                {t('nav.about')}
-              </Link>
+              <MenuButton label={language === 'es' ? 'Acerca de ICC' : 'About ICC'} submenu="about">
+                <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
+                <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
+                <MenuLink href="/about/bylaws" label={language === 'es' ? 'Estatutos' : 'Bylaws'} />
+                <MenuLink href="/about/board-members" label={language === 'es' ? 'Junta Directiva y Equipo' : 'Board Members & Team'} />
+                <MenuLink href="/about/honorary-commissioners" label={language === 'es' ? 'Comisionados Honorarios' : 'Honorary commissioners'} />
+              </MenuButton>
             </li>
+
+            {/* Events with Submenu */}
             <li>
-              <Link 
-                href="/members" 
-                onClick={onClose}
-                className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
-              >
-                {t('nav.members')}
-              </Link>
+              <MenuButton label={language === 'es' ? 'Eventos' : 'Events'} submenu="events">
+                <MenuLink href="/events" label={language === 'es' ? 'Eventos' : 'Events'} />
+              </MenuButton>
             </li>
+
+            {/* Members with Submenu */}
             <li>
-              <Link 
-                href="/events" 
-                onClick={onClose}
-                className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
-              >
-                {t('nav.events')}
-              </Link>
+              <MenuButton label={language === 'es' ? 'Miembros' : 'Members'} submenu="members">
+                <MenuLink href="/members/membership" label={language === 'es' ? 'Membresía' : 'Membership'} />
+                <MenuLink href="/members/becomemember" label={language === 'es' ? 'Convertirse en Miembro' : 'Become a Member'} />
+              </MenuButton>
             </li>
+
+            {/* News with Submenu */}
             <li>
-              <Link 
-                href="/membership" 
-                onClick={onClose}
-                className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
-              >
-                {t('nav.membership')}
-              </Link>
+              <MenuButton label={language === 'es' ? 'Noticias' : 'News'} submenu="news">
+                <MenuLink href="/news" label={language === 'es' ? 'Noticias' : 'News'} />
+              </MenuButton>
             </li>
+
+            {/* Contact with Submenu */}
+            <li>
+              <MenuButton label={language === 'es' ? 'Contacto' : 'Contact'} submenu="contact">
+                <MenuLink href="/contact" label={language === 'es' ? 'Formulario de Contacto' : 'Contact Form'} />
+              </MenuButton>
+            </li>
+
           </ul>
 
           {/* Divider */}
@@ -82,14 +129,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
               className="text-2xl text-white hover:text-naranja-icc transition-colors">
               in
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
-              className="text-2xl text-white hover:text-naranja-icc transition-colors">
-              ▶
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-              className="text-2xl text-white hover:text-naranja-icc transition-colors">
-              𝕏
             </a>
           </div>
 

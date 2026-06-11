@@ -76,17 +76,10 @@ export function Header() {
                 }`}>
                 in
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer"
-                className={`hover:text-naranja-icc transition-colors text-lg ${
-                  !isScrolled || menuOpen ? 'text-white' : 'text-azul-marino'
-                }`}>
-                ▶
-              </a>
-              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"
-                className={`hover:text-naranja-icc transition-colors text-lg ${
-                  !isScrolled || menuOpen ? 'text-white' : 'text-azul-marino'
-                }`}>
-                𝕏
+              <a href="/members/becomemember"
+                className="ml-3 px-6 py-2 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all"
+              >
+                {t('topbar.btn')}
               </a>
             </div>
 

@@ -129,9 +129,12 @@ export function EventSection() {
 
         {/* CTA Button */}
         <div className="text-center mt-12">
-          <button className="px-8 py-3 md:px-12 md:py-4 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg">
+          <a 
+            className="px-8 py-3 md:px-12 md:py-4 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg"
+            href="/events"
+          >
             View All Events
-          </button>
+          </a>
         </div>
       </div>
     </section>
