@@ -55,7 +55,7 @@ export function HeroSection() {
   const subtitle = language === 'es' ? currentSlideData.subtitleEs : currentSlideData.subtitle
 
   return (
-     <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
+     <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         {/* Slides */}
         {slides.map((slide, index) => (
           <div

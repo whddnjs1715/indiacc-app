@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../components";
+@source "../app";
 @theme {
   --color-naranja-icc: #FF6F00;
   --color-verde-icc: #2E7D32;

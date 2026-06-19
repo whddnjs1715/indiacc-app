@@ -56,7 +56,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   return (
     <>
       {/* Full Screen Menu Overlay */}
-      <div className="fixed inset-0 top-[120px] z-30 overflow-y-auto backdrop-blur-xl" style={{
+      <div className="fixed inset-0 top-[180px] z-30 overflow-y-auto backdrop-blur-xl" style={{
         backgroundImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 62%, rgba(36, 43, 47, 0.3)), linear-gradient(to bottom, rgba(55, 70, 81, 0.7), rgba(55, 70, 81, 0.7))'
       }}>
         
