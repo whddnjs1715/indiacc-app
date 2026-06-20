@@ -7,9 +7,9 @@ import { FooterAux } from '@/components/sections/footer/FooterAux'
 export function Footer() {
   return (
     <footer className="bg-azul-marino">
-      <FooterTop />
+      {/* <FooterTop /> */}
       <FooterBottom />
-      <FooterAux />
+      {/* <FooterAux /> */}
     </footer>
   )
 }

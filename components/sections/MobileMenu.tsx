@@ -23,7 +23,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
     <Link
       href={href}
       onClick={onClose}
-      className="text-2xl md:text-xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
+      className="text-lg sm:text-lg md:text-xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
     >
       {label}
     </Link>
@@ -36,7 +36,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       <div>
         <button
           onClick={() => toggleMenu(submenu)}
-          className={`text-4xl md:text-5xl font-montserrat font-bold w-full transition-colors ${
+          className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors ${
             isActive ? 'text-naranja-icc' : 'text-white hover:text-naranja-icc'
           }`}
         >
@@ -56,7 +56,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   return (
     <>
       {/* Full Screen Menu Overlay */}
-      <div className="fixed inset-0 top-[180px] z-30 overflow-y-auto backdrop-blur-xl" style={{
+      <div className="fixed inset-0 top-[120px] sm:top-[150px] lg:top-[180px] z-30 overflow-y-auto backdrop-blur-xl" style={{
         backgroundImage: 'linear-gradient(to bottom, rgba(0, 0, 0, 0) 62%, rgba(36, 43, 47, 0.3)), linear-gradient(to bottom, rgba(55, 70, 81, 0.7), rgba(55, 70, 81, 0.7))'
       }}>
         
@@ -69,7 +69,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               <Link 
                 href="/" 
                 onClick={onClose}
-                className="text-4xl md:text-5xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
+                className="text-xl sm:text-2xl md:text-3xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
               >
                 {language === 'es' ? 'Inicio' : 'Home'}
               </Link>
