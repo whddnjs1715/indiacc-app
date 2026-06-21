@@ -36,3 +36,17 @@ h1, h2, h3, h4, h5, h6 {
 p, span, a, button {
   @apply font-open-sans;
 }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 55s linear infinite;
+  width: max-content;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

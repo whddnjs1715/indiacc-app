@@ -125,14 +125,15 @@ export function FooterBottom() {
             <h6 className="font-montserrat font-semibold text-xs text-gray-400 mb-2">
               Powered by
             </h6>
-            <a href="https://www.tcs.com/" target="_blank" rel="noopener noreferrer">
-              <Image
+            <a href="https://www.amchamspain.com/en/" target="_blank" rel="noopener noreferrer">
+              INDCHAMSPAIN
+              {/* <Image
                 src="/tcs-logo.png"
                 alt="TCS"
                 width={120}
                 height={46}
                 className="opacity-90 hover:opacity-100 transition-opacity"
-              />
+              /> */}
             </a>
           </div>
 
