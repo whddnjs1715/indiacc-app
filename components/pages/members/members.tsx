@@ -2,29 +2,63 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
+import { useState } from 'react'
 
 export function MembersPage() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+  const isEs = language === 'es'
+
+  const [formData, setFormData] = useState({
+    membershipType: '',
+    company: '',
+    name: '',
+    role: '',
+    phone: '',
+    email: '',
+    city: '',
+    zip: '',
+    address: '',
+    companyPhone: '',
+    website: '',
+    description: '',
+    sector: '',
+    howFound: '',
+    interests: '',
+    acceptBylaws: false,
+  })
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const { name, value, type } = e.target
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? (e.target as HTMLInputElement).checked : value,
+    }))
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    console.log('Member registration:', formData)
+  }
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
         <div
-            key={'index'}
-            className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
+          key={'index'}
+          className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
         >
-            <Image
-                src={'https://www.amchamspain.com/data/webp/t5frj-wee6o670-555f68b2ac20d469f812b9dec9407d8e.webp'}
-                alt='aboutSectionImg'
-                fill
-                className="object-cover"
-                priority={true}
-            />
-            {/* Overlay */}
-            <div className="absolute inset-0 bg-opacity-50" />
+          <Image
+            src={'https://www.amchamspain.com/data/webp/t5frj-wee6o670-555f68b2ac20d469f812b9dec9407d8e.webp'}
+            alt="aboutSectionImg"
+            fill
+            className="object-cover"
+            priority={true}
+          />
+          <div className="absolute inset-0 bg-opacity-50" />
         </div>
-        {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
             {t('members.logo')}
@@ -32,37 +66,173 @@ export function MembersPage() {
         </div>
       </section>
 
-      {/* Filter & Search */}
-      <section className="py-12 bg-gris-neutro border-b border-gray-300">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <input
-            type="search"
-            placeholder="Search members..."
-            className="w-full md:w-1/3 px-4 py-3 border border-gray-300 rounded-lg"
-          />
-        </div>
-      </section>
-
-      {/* Members Grid */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {/* Member cards */}
-          </div>
-        </div>
-      </section>
-
-      {/* Join CTA */}
-      <section className="py-16 md:py-24 bg-azul-marino text-white text-center">
-        <div className="max-w-3xl mx-auto px-6">
-          <h2 className="font-montserrat font-bold text-4xl mb-4">
-            Ready to Join?
+      {/* Registration Form */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-6 md:px-12">
+          <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino mb-10 text-center">
+            {isEs ? 'Registro de Miembro' : 'Member Registration'}
           </h2>
-          <button className="px-8 py-3 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90">
-            Become a Member
-          </button>
+
+          <form onSubmit={handleSubmit} className="space-y-6">
+            {/* Type of membership */}
+            <div>
+              <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                {isEs ? 'Tipo de membresía' : 'Type of membership'} <span className="text-naranja-icc">*</span>
+              </label>
+              <select
+                name="membershipType"
+                value={formData.membershipType}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors"
+              >
+                <option value="">{isEs ? 'Selecciona una opción' : 'Select an option'}</option>
+                <option value="above-50m">
+                  {isEs
+                    ? 'Empresas con facturación superior a 50 millones € — Cuota 1.200 €'
+                    : 'Companies with turnover above €50 million — Fee €1,200'}
+                </option>
+                <option value="below-50m">
+                  {isEs
+                    ? 'Empresas con facturación inferior a 50 millones € — Cuota 900 €'
+                    : 'Companies with turnover below €50 million — Fee €900'}
+                </option>
+                <option value="individual">
+                  {isEs
+                    ? 'Particulares e instituciones — Cuota 600 €'
+                    : 'Individuals and institutions — Fee €600'}
+                </option>
+              </select>
+            </div>
+
+            {/* Grid fields */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Field label={isEs ? 'Empresa' : 'Company'} name="company" value={formData.company} onChange={handleChange} required />
+              <Field label={isEs ? 'Nombre y apellidos' : 'Name and surname'} name="name" value={formData.name} onChange={handleChange} required />
+              <Field label={isEs ? 'Cargo' : 'Role'} name="role" value={formData.role} onChange={handleChange} required />
+              <Field label={isEs ? 'Teléfono de contacto' : 'Telephone contact'} name="phone" value={formData.phone} onChange={handleChange} required />
+              <Field label={isEs ? 'Correo electrónico' : 'Email'} name="email" type="email" value={formData.email} onChange={handleChange} required />
+              <Field label={isEs ? 'Ciudad' : 'City'} name="city" value={formData.city} onChange={handleChange} required />
+              <Field label={isEs ? 'Código postal' : 'Zip Code'} name="zip" value={formData.zip} onChange={handleChange} required />
+              <Field label={isEs ? 'Teléfono de la empresa' : 'Company Phone Number'} name="companyPhone" value={formData.companyPhone} onChange={handleChange} />
+            </div>
+
+            {/* Full width: Address */}
+            <Field label={isEs ? 'Dirección' : 'Address'} name="address" value={formData.address} onChange={handleChange} required />
+
+            {/* Website */}
+            <Field label={isEs ? 'Sitio web' : 'Website'} name="website" type="url" value={formData.website} onChange={handleChange} />
+
+            {/* Company description */}
+            <div>
+              <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                {isEs ? 'Descripción de la empresa' : 'Company description'} <span className="text-naranja-icc">*</span>
+              </label>
+              <textarea
+                name="description"
+                value={formData.description}
+                onChange={handleChange}
+                rows={4}
+                required
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
+              />
+            </div>
+
+            {/* Sector */}
+            <Field label={isEs ? 'Sector' : 'Sector'} name="sector" value={formData.sector} onChange={handleChange} required />
+
+            {/* How did you find out */}
+            <div>
+              <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                {isEs ? '¿Cómo conociste la Cámara?' : 'How did you find out about the Chamber?'}
+              </label>
+              <textarea
+                name="howFound"
+                value={formData.howFound}
+                onChange={handleChange}
+                rows={2}
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
+              />
+            </div>
+
+            {/* Interests */}
+            <div>
+              <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                {isEs
+                  ? '¿Qué actividad y/o servicio te interesa más?'
+                  : 'Which activity and/or service interests you the most?'}
+              </label>
+              <textarea
+                name="interests"
+                value={formData.interests}
+                onChange={handleChange}
+                rows={2}
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
+              />
+            </div>
+
+            {/* Bylaws checkbox */}
+            <div className="flex items-start gap-3">
+              <input
+                type="checkbox"
+                id="acceptBylaws"
+                name="acceptBylaws"
+                checked={formData.acceptBylaws}
+                onChange={handleChange}
+                required
+                className="mt-1 flex-shrink-0"
+              />
+              <label htmlFor="acceptBylaws" className="font-open-sans text-sm text-gray-600 leading-relaxed">
+                {isEs
+                  ? 'He leído y acepto los Estatutos de la Cámara y entiendo que la membresía se renueva automáticamente al final de cada año natural. Si deseo darme de baja, lo notificaré por escrito a la atención del Director General antes de finales de diciembre de cualquier año, o seré responsable de la cuota del año siguiente.'
+                  : "I have read and accept the Chamber of Association's Bylaws and understand that membership is automatically renewed at the end of each calendar year. If I wish to resign, I will notify the Chamber in writing, in the care of the General Director, before the end of December of any given year, or I will be responsible for the subscription for the following year."}
+              </label>
+            </div>
+
+            {/* Submit */}
+            <div className="text-center pt-4">
+              <button
+                type="submit"
+                className="px-12 py-3 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg"
+              >
+                {isEs ? 'Registrar Miembro' : 'Register Member'}
+              </button>
+            </div>
+          </form>
         </div>
       </section>
+    </div>
+  )
+}
+
+function Field({
+  label,
+  name,
+  value,
+  onChange,
+  type = 'text',
+  required = false,
+}: {
+  label: string
+  name: string
+  value: string
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  type?: string
+  required?: boolean
+}) {
+  return (
+    <div>
+      <label className="block font-montserrat font-bold text-azul-marino mb-2">
+        {label} {required && <span className="text-naranja-icc">*</span>}
+      </label>
+      <input
+        type={type}
+        name={name}
+        value={value}
+        onChange={onChange}
+        required={required}
+        className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors"
+      />
     </div>
   )
 }

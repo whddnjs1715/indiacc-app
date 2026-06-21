@@ -101,6 +101,21 @@ export async function getEventBySlug(slug: string) {
   )
 }
 
+export async function getBoardMembers() {
+  return await client.fetch(`*[_type == "boardMember"] | order(order asc) {
+    _id,
+    name,
+    position,
+    positionEs,
+    company,
+    companyPosition,
+    bio,
+    bioEs,
+    email,
+    "imageUrl": image.asset->url
+  }`)
+}
+
 export async function getEvents() {
   return await client.fetch(`*[_type == "event"]`)
 }

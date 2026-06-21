@@ -107,42 +107,6 @@ export function NewsPage() {
         </div>
       </section>
 
-      {/* Featured Article */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-12">
-            {language === 'es' ? 'Artículo Destacado' : 'Featured Article'}
-          </h2>
-
-          {newsArticles[0] && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-gris-neutro rounded-lg overflow-hidden shadow-lg">
-              <div className="relative h-64 md:h-full">
-                {/* <Image
-                  src={newsArticles[0].image}
-                  alt={language === 'es' ? newsArticles[0].titleEs : newsArticles[0].titleEn}
-                  fill
-                  className="object-cover"
-                /> */}
-              </div>
-              <div className="p-8 flex flex-col justify-center">
-                <p className="text-naranja-icc font-montserrat font-bold text-sm mb-2">
-                  {language === 'es' ? newsArticles[0].categoryEs : newsArticles[0].category}
-                </p>
-                <h3 className="font-montserrat font-bold text-3xl text-azul-marino mb-4">
-                  {language === 'es' ? newsArticles[0].titleEs : newsArticles[0].titleEn}
-                </h3>
-                <p className="font-open-sans text-gray-700 text-lg leading-relaxed mb-6">
-                  {language === 'es' ? newsArticles[0].descriptionEs : newsArticles[0].descriptionEn}
-                </p>
-                <p className="text-gray-500 text-sm">
-                  {language === 'es' ? newsArticles[0].dateEs : newsArticles[0].dateEn}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
       {/* News Grid */}
       <section className="py-16 md:py-24 bg-gris-neutro">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -178,11 +142,6 @@ export function NewsPage() {
                     {language === 'es' ? article.titleEs : article.titleEn}
                   </h3>
 
-                  {/* Description */}
-                  <p className="font-open-sans text-gray-700 text-sm leading-relaxed mb-4 line-clamp-2">
-                    {language === 'es' ? article.descriptionEs : article.descriptionEn}
-                  </p>
-
                   {/* Date */}
                   <div className="flex items-center justify-between pt-4 border-t border-gray-200">
                     <p className="text-gray-500 text-xs">
@@ -195,31 +154,6 @@ export function NewsPage() {
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Newsletter Signup */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-6 md:px-12 text-center">
-          <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-6">
-            {language === 'es' ? 'Suscríbase a Nuestro Boletín' : 'Subscribe to Our Newsletter'}
-          </h2>
-          <p className="font-open-sans text-gray-700 text-lg mb-8">
-            {language === 'es'
-              ? 'Reciba las últimas noticias e información sobre oportunidades comerciales directamente en su bandeja de entrada.'
-              : 'Get the latest news and business opportunities delivered directly to your inbox.'}
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <input
-              type="email"
-              placeholder={language === 'es' ? 'Tu correo electrónico' : 'Your email'}
-              className="flex-1 max-w-md px-6 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc"
-            />
-            <button className="px-8 py-3 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all">
-              {language === 'es' ? 'Suscribirse' : 'Subscribe'}
-            </button>
           </div>
         </div>
       </section>
