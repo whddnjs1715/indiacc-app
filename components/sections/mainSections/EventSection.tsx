@@ -2,139 +2,115 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Link from 'next/link'
+import { useState } from 'react'
 
-export function EventSection() {
-  const { t } = useLanguage()
+interface EventItem {
+  _id: string
+  date: string
+  type?: string
+  typeEs?: string
+  title: string
+  titleEs?: string
+  location?: string
+  slug: string
+}
 
-  const events = [
-    {
-      id: 1,
-      day: '12',
-      month: 'Jun',
-      category: 'Annual Summit',
-      title: 'India–Spain Economic Forum 2026',
-      description: 'The premier annual gathering of business leaders, diplomats, and policymakers from India and Spain exploring new opportunities.',
-      location: 'Hotel Ritz, Madrid',
-      bgGradient: 'from-naranja-icc to-orange-600',
-    },
-    {
-      id: 2,
-      day: '24',
-      month: 'Jun',
-      category: 'Committee',
-      title: 'Digital Economy & Tech Committee',
-      description: 'Quarterly roundtable on digital transformation and tech investment opportunities.',
-      location: 'Barcelona',
-      bgGradient: 'from-azul-marino to-blue-700',
-    },
-    {
-      id: 3,
-      day: '08',
-      month: 'Jul',
-      category: 'Networking',
-      title: 'Young Leaders Breakfast',
-      description: 'Monthly gathering for emerging executives and entrepreneurs from both communities.',
-      location: 'Madrid',
-      bgGradient: 'from-verde-icc to-green-700',
-    },
-  ]
+export function EventSection({ events }: { events: EventItem[] }) {
+  const { language } = useLanguage()
+  const [showPast, setShowPast] = useState(false)
+
+  // const events: EventItem[] = [
+  //   { id: 1, date: '2026-07-08', type: 'Networking', title: 'Young Leaders Breakfast', location: 'Madrid', slug: 'young-leaders-breakfast' },
+  //   { id: 2, date: '2026-06-24', type: 'Committee', title: 'Digital Economy & Tech Committee', location: 'Barcelona', slug: 'digital-economy-tech' },
+  //   { id: 3, date: '2026-06-12', type: 'Annual Summit', title: 'India–Spain Economic Forum 2026', location: 'Hotel Ritz, Madrid', slug: 'economic-forum-2026' },
+  //   { id: 4, date: '2026-05-07', type: 'Committee', title: 'Industry, Energy and Competitiveness Committee Meeting', location: 'Kyndryl headquarters, Madrid', slug: 'industry-energy' },
+  //   { id: 5, date: '2026-04-23', type: 'Committee', title: 'People, Talent and Corporate Culture Committee Meeting', location: 'Madrid, Madrid', slug: 'people-talent' },
+  //   { id: 6, date: '2026-04-16', type: 'Assembly', title: 'Board of Directors – General Assembly', location: 'Barcelona', slug: 'general-assembly' },
+  //   { id: 7, date: '2026-04-15', type: 'YLN', title: 'AmChamYLN: The Strategy is People', location: 'Madrid', slug: 'strategy-is-people' },
+  // ]
+
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+
+  const upcoming = events
+    .filter((e) => new Date(e.date) >= today)
+    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+
+  const past = events
+    .filter((e) => new Date(e.date) < today)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+
+  const list = showPast ? past : upcoming
+
+  const formatDate = (iso: string) => {
+    const d = new Date(iso)
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+  }
 
   return (
     <section className="py-16 md:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
-          <div>
-            {/* Eyebrow */}
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-0.5 w-8 bg-naranja-icc"></div>
-              <span className="font-montserrat font-bold text-sm uppercase tracking-wider text-naranja-icc">
-                What's On
-              </span>
-            </div>
-            
-            {/* Title */}
-            <h2 className="font-montserrat font-bold text-4xl md:text-5xl text-azul-marino">
-              Upcoming Events
-            </h2>
-          </div>
 
-          {/* All Events Link */}
-          <Link 
-            href="/events" 
-            className="font-montserrat font-bold text-naranja-icc hover:text-azul-marino transition-colors inline-flex items-center gap-2 group"
+        {/* Tabs */}
+        <div className="flex items-center gap-6 mb-12 border-b border-gris-neutro">
+          <button
+            onClick={() => setShowPast(false)}
+            className={`pb-4 font-montserrat font-bold text-2xl md:text-3xl transition-colors relative ${
+              !showPast ? 'text-azul-marino' : 'text-gray-400 hover:text-azul-marino'
+            }`}
           >
-            All Events
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
+            {language === 'es' ? 'Próximos eventos' : 'Upcoming events'}
+            {!showPast && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-azul-marino" />}
+          </button>
+          <span className="text-gray-300 text-2xl pb-4">|</span>
+          <button
+            onClick={() => setShowPast(true)}
+            className={`pb-4 font-montserrat font-bold text-2xl md:text-3xl transition-colors relative ${
+              showPast ? 'text-azul-marino' : 'text-gray-400 hover:text-azul-marino'
+            }`}
+          >
+            {language === 'es' ? 'Eventos pasados' : 'Past events'}
+            {showPast && <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-azul-marino" />}
+          </button>
         </div>
 
-        {/* Events Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {events.map((event) => (
-            <a
-              key={event.id}
-              href="#"
-              className="group bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all hover:-translate-y-2"
-            >
-              
-              {/* Event Image Card */}
-              <div className="relative h-48 md:h-56 bg-gradient-to-br overflow-hidden"
-                style={{
-                  backgroundImage: `linear-gradient(135deg, var(--tw-gradient-stops))`,
-                }}
+        {/* Event Rows */}
+        {list.length === 0 ? (
+          <p className="font-open-sans text-gray-500 text-lg py-8">
+            {language === 'es' ? 'Pronto publicaremos nuevos eventos.' : 'Soon we will publish new events.'}
+          </p>
+        ) : (
+          <div>
+            {list.map((event, index) => (
+              <Link
+                key={event._id}
+                href={`/events/${event.slug}`}
+                className={`group grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2 md:gap-8 items-center px-6 py-6 transition-colors border-b border-gris-neutro hover:bg-gris-neutro hover:bg-opacity-40`}
               >
-                {/* Gradient Background */}
-                <div 
-                  className={`absolute inset-0 bg-gradient-to-br ${event.bgGradient}`}
-                />
-
-                {/* Date Badge */}
-                <div className="absolute top-4 right-4 bg-white rounded-lg p-3 shadow-lg text-center font-montserrat font-bold">
-                  <span className="block text-xl md:text-2xl text-azul-marino">{event.day}</span>
-                  <span className="block text-xs uppercase text-naranja-icc">{event.month}</span>
-                </div>
-              </div>
-
-              {/* Event Card Body */}
-              <div className="p-6 md:p-7">
-                
-                {/* Category */}
-                <div className="inline-block mb-3">
-                  <span className="text-xs uppercase font-montserrat font-bold text-naranja-icc tracking-wider">
-                    {event.category}
-                  </span>
-                </div>
-
                 {/* Title */}
-                <h3 className="font-montserrat font-bold text-lg md:text-xl text-azul-marino mb-3 group-hover:text-naranja-icc transition-colors line-clamp-2">
+                <h3 className={`font-montserrat font-bold text-lg md:text-xl transition-colors text-azul-marino group-hover:text-naranja-icc`}>
                   {event.title}
                 </h3>
 
-                {/* Description */}
-                <p className="font-open-sans text-sm md:text-base text-gray-600 mb-4 line-clamp-3">
-                  {event.description}
-                </p>
-
-                {/* Location */}
-                <div className="flex items-center gap-2 text-gray-700 font-open-sans text-sm">
-                  <span>📍</span>
-                  <span>{event.location}</span>
+                {/* Date + Location */}
+                <div className={`font-open-sans text-sm md:text-right text-gray-500`}>
+                  <div>{formatDate(event.date)}</div>
+                  <div>{event.location}</div>
                 </div>
-              </div>
-            </a>
-          ))}
-        </div>
+              </Link>
+            ))}
+          </div>
+        )}
 
-        {/* CTA Button */}
-        <div className="text-center mt-12">
-          <a 
-            className="px-8 py-3 md:px-12 md:py-4 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg"
+        {/* Go to events */}
+        <div className="flex justify-end mt-10">
+          <Link
             href="/events"
+            className="font-montserrat font-bold text-azul-marino hover:text-naranja-icc transition-colors inline-flex items-center gap-2 group"
           >
-            View All Events
-          </a>
+            {language === 'es' ? 'Ir a eventos' : 'Go to events'}
+            <span className="group-hover:translate-x-1 transition-transform">→</span>
+          </Link>
         </div>
       </div>
     </section>

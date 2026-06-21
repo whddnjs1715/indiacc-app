@@ -64,6 +64,43 @@ export async function getAllDocuments() {
   `)
 }
 
+export async function getAllEvents() {
+  return await client.fetch(`*[_type == "event"] | order(date desc) {
+    _id,
+    title,
+    titleEs,
+    "slug": slug.current,
+    date,
+    type,
+    typeEs,
+    location,
+    description,
+    descriptionEs,
+    "imageUrl": image.asset->url,
+    signupUrl
+  }`)
+}
+
+export async function getEventBySlug(slug: string) {
+  return await client.fetch(
+    `*[_type == "event" && slug.current == $slug][0] {
+      _id,
+      title,
+      titleEs,
+      "slug": slug.current,
+      date,
+      type,
+      typeEs,
+      location,
+      description,
+      descriptionEs,
+      "imageUrl": image.asset->url,
+      signupUrl
+    }`,
+    { slug }
+  )
+}
+
 export async function getEvents() {
   return await client.fetch(`*[_type == "event"]`)
 }

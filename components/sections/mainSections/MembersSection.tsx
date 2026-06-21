@@ -4,62 +4,88 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 
 export function MembersSection() {
-  const { t } = useLanguage()
+  const { language } = useLanguage()
 
-  // 예시 회원 데이터
-  const members = [
-    { id: 1, name: 'Company 1', logo: 'https://via.placeholder.com/150?text=Company1' },
-    { id: 2, name: 'Company 2', logo: 'https://via.placeholder.com/150?text=Company2' },
-    { id: 3, name: 'Company 3', logo: 'https://via.placeholder.com/150?text=Company3' },
-    { id: 4, name: 'Company 4', logo: 'https://via.placeholder.com/150?text=Company4' },
-    { id: 5, name: 'Company 5', logo: 'https://via.placeholder.com/150?text=Company5' },
-    { id: 6, name: 'Company 6', logo: 'https://via.placeholder.com/150?text=Company6' },
-    { id: 7, name: 'Company 7', logo: 'https://via.placeholder.com/150?text=Company7' },
-    { id: 8, name: 'Company 8', logo: 'https://via.placeholder.com/150?text=Company8' },
+  const stats = [
+    { number: '11', label: language === 'es' ? 'Comités' : 'Committees' },
+    { number: '107', label: language === 'es' ? 'Años en España' : 'Years in Spain' },
+    { number: '200+', label: language === 'es' ? 'Impactos en prensa al año' : 'Press impacts per year' },
+  ]
+
+  const memberLogos = [
+    { name: 'Lockheed Martin', src: 'https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp' },
+    { name: 'KPMG', src: 'https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp' },
+    { name: 'EPAM', src: 'https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp' },
+    { name: 'Falcon Rappaport', src: 'https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp' },
+    { name: 'Orience', src: 'https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp' },
+    { name: 'Arriva', src: 'https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp' },
   ]
 
   return (
-    <section className="relative py-16 md:py-24 overflow-hidden bg-gris-neutro">
-      {/* Background Image with Parallax */}
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
-        style={{
-          backgroundImage: 'url(https://www.amchamspain.com/data/webp/2048x1142312-168df971fc8934d0c321df354605d1a6.webp)',
-          backgroundAttachment: 'fixed',
-        }}
-      />
+    <section className="py-16 md:py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
 
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-        
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="font-montserrat font-bold text-4xl md:text-5xl mb-4 text-azul-marino">
-            Our Members
-          </h2>
-          <p className="font-open-sans text-lg text-gray-600 max-w-2xl mx-auto">
-            Join a community of leading companies and organizations bridging India and Spain
-          </p>
+        {/* In Figures */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+
+          {/* Left: Image */}
+          <div>
+            <h2 className="font-montserrat font-bold text-4xl md:text-5xl text-azul-marino mb-8 leading-tight">
+              {language === 'es' ? 'ICC en cifras' : 'ICC in figures'}
+            </h2>
+            <div className="relative w-full h-72 md:h-96 rounded-lg overflow-hidden grayscale">
+              <Image
+                src="https://www.amchamspain.com/data/webp/jose-martin-ramirez-c-45sjajsjarq-unsplash502-71d90cf653271537fb492cacb774a7b0.webp"
+                alt="ICC in figures"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          {/* Right: Stats */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gris-neutro">
+            {stats.map((stat, index) => (
+              <div key={index} className="px-6 py-8 text-center sm:text-left">
+                <div className="font-montserrat font-bold text-5xl md:text-6xl text-naranja-icc mb-3">
+                  {stat.number}
+                </div>
+                <div className="font-open-sans text-gray-600 text-sm md:text-base">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Members Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
-          {members.map((member) => (
-            <div
-              key={member.id}
-              className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 p-6 flex items-center justify-center hover:scale-105"
-            >
-              <div className="relative w-full h-32 flex items-center justify-center">
-                {/* <Image
-                  src={member.logo}
-                  alt={member.name}
-                  width={120}
-                  height={120}
-                  className="object-contain"
-                /> */}
-              </div>
+        {/* New Members - Sliding Marquee */}
+        <div>
+          <h3 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino mb-10">
+            {language === 'es' ? 'Nuevos Miembros' : 'New Members'}
+          </h3>
+
+          <div className="relative overflow-hidden">
+            {/* Fade edges */}
+            <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+            {/* Track (logos duplicated for seamless loop) */}
+            <div className="flex items-center gap-16 animate-marquee">
+              {[...memberLogos, ...memberLogos].map((logo, index) => (
+                <div
+                  key={index}
+                  className="relative h-12 w-32 flex-shrink-0 grayscale hover:grayscale-0 transition-all opacity-70 hover:opacity-100"
+                >
+                  <Image
+                    src={logo.src}
+                    alt={logo.name}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
     </section>
