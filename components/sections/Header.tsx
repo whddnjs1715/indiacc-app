@@ -80,7 +80,14 @@ export function Header() {
               <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
                 <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
                 <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
-                <MenuLink href="/about/bylaws" label={language === 'es' ? 'Estatutos' : 'Bylaws'} />
+                <a 
+                  href="/pdfform.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
+                >
+                  {language === 'es' ? 'Estatutos' : 'Bylaws'}
+                </a>
                 <MenuLink href="/about/board-members" label={language === 'es' ? 'Junta Directiva y Equipo' : 'Board Members & Team'} />
                 <MenuLink href="/about/honorary-commissioners" label={language === 'es' ? 'Comisionados Honorarios' : 'Honorary commissioners'} />
               </div>

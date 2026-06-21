@@ -2,57 +2,105 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
+import { useState } from 'react'
 
-export function BoardMembersPage() {
+interface BoardMember {
+  _id: string
+  name: string
+  position?: string
+  positionEs?: string
+  company?: string
+  companyPosition?: string
+  bio?: string
+  bioEs?: string
+  email?: string
+  imageUrl?: string
+}
+
+function MemberCard({ member, reverse }: { member: BoardMember; reverse: boolean }) {
   const { language } = useLanguage()
+  const [expanded, setExpanded] = useState(false)
+  const isEs = language === 'es'
 
-  const boardMembers = [
-    {
-      id: 1,
-      nameEn: 'John Smith',
-      nameEs: 'Juan Smith',
-      positionEn: 'President',
-      positionEs: 'Presidente',
-      image: 'https://via.placeholder.com/300x300?text=Member1',
-    },
-    {
-      id: 2,
-      nameEn: 'Maria Garcia',
-      nameEs: 'María García',
-      positionEn: 'Vice President',
-      positionEs: 'Vicepresidenta',
-      image: 'https://via.placeholder.com/300x300?text=Member2',
-    },
-    {
-      id: 3,
-      nameEn: 'David Lopez',
-      nameEs: 'David López',
-      positionEn: 'Treasurer',
-      positionEs: 'Tesorero',
-      image: 'https://via.placeholder.com/300x300?text=Member3',
-    },
-    {
-      id: 4,
-      nameEn: 'Elena Rodriguez',
-      nameEs: 'Elena Rodríguez',
-      positionEn: 'Secretary',
-      positionEs: 'Secretaria',
-      image: 'https://via.placeholder.com/300x300?text=Member4',
-    },
-  ]
+  const position = isEs && member.positionEs ? member.positionEs : member.position
+  const bio = isEs && member.bioEs ? member.bioEs : member.bio
+
+  return (
+    <div
+      className={`grid grid-cols-1 gap-8 items-start ${
+        reverse ? 'md:grid-cols-[1fr_16rem]' : 'md:grid-cols-[16rem_1fr]'
+      }`}
+    >
+      {/* Image */}
+      <div className={`relative w-full h-72 ${reverse ? 'md:order-2' : 'md:order-1'}`}>
+        {member.imageUrl ? (
+          <Image src={member.imageUrl} alt={member.name} fill className="object-cover" />
+        ) : (
+          <div className="w-full h-full bg-gris-neutro" />
+        )}
+      </div>
+
+      {/* Text */}
+      <div className={reverse ? 'md:order-1 md:text-right' : 'md:order-2'}>
+        <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino pb-3 border-b-2 border-azul-marino">
+          {member.name}
+        </h2>
+
+        {position && (
+          <p className="font-montserrat font-bold text-xs uppercase tracking-widest text-azul-marino mt-4 mb-3">
+            {position}
+          </p>
+        )}
+
+        {(member.company || member.companyPosition) && (
+          <p className="font-open-sans text-sm text-naranja-icc mb-4">
+            {member.companyPosition}
+            {member.companyPosition && member.company ? ', ' : ''}
+            {member.company}
+          </p>
+        )}
+
+        {bio && (
+          <>
+            <p className={`font-open-sans text-gray-700 leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}>
+              {bio}
+            </p>
+
+            {member.email && expanded && (
+              <a href={`mailto:${member.email}`} className="block text-naranja-icc text-sm mt-2 hover:underline">
+                {member.email}
+              </a>
+            )}
+
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className={`mt-4 w-10 h-10 border border-gray-300 flex items-center justify-center hover:border-naranja-icc hover:text-naranja-icc transition-colors text-gray-500 ${reverse ? 'md:ml-auto' : ''}`}
+              aria-label={expanded ? 'Show less' : 'Show more'}
+            >
+              <span className={`inline-block transition-transform ${expanded ? 'rotate-180' : ''}`}>v</span>
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function BoardMembersPage({ members }: { members: BoardMember[] }) {
+  const { language } = useLanguage()
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
-          {/* <Image
+          <Image
             src="https://www.amchamspain.com/data/webp/advocacy-ret2923-b694dd717820137c2b068053b8e450f3.webp"
-            alt="boardHero"
+            alt="tiesHero"
             fill
             className="object-cover"
             priority={true}
-          /> */}
+          />
           <div className="absolute inset-0 bg-opacity-50" />
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
@@ -62,51 +110,12 @@ export function BoardMembersPage() {
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="text-center mb-16">
-            <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-6">
-              {language === 'es' ? 'Liderazgo de la Cámara' : 'Chamber Leadership'}
-            </h2>
-            <p className="font-open-sans text-gray-700 text-lg max-w-3xl mx-auto leading-relaxed">
-              {language === 'es'
-                ? 'Nuestro equipo dedicado de líderes empresariales y profesionales trabaja incansablemente para promover la cooperación entre India y España.'
-                : 'Our dedicated team of business leaders and professionals work tirelessly to promote cooperation between India and Spain.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Board Members Grid */}
-      <section className="py-16 md:py-24 bg-gris-neutro">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-12 text-center">
-            {language === 'es' ? 'Miembros de la Junta' : 'Board Members'}
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {boardMembers.map((member) => (
-              <div key={member.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="relative w-full h-64">
-                  {/* <Image
-                    src={member.image}
-                    alt={language === 'es' ? member.nameEs : member.nameEn}
-                    fill
-                    className="object-cover"
-                  /> */}
-                </div>
-                <div className="p-6 text-center">
-                  <h3 className="font-montserrat font-bold text-xl mb-2">
-                    {language === 'es' ? member.nameEs : member.nameEn}
-                  </h3>
-                  <p className="font-open-sans text-naranja-icc font-semibold">
-                    {language === 'es' ? member.positionEs : member.positionEn}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+      {/* Members List */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
+        <div className="space-y-20">
+          {members.map((member, index) => (
+            <MemberCard key={member._id} member={member} reverse={index % 2 === 1} />
+          ))}
         </div>
       </section>
     </div>

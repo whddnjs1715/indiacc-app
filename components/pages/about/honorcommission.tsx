@@ -2,49 +2,105 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
+import { useState } from 'react'
 
-export function HonoraryCommissionersPage() {
+interface BoardMember {
+  _id: string
+  name: string
+  position?: string
+  positionEs?: string
+  company?: string
+  companyPosition?: string
+  bio?: string
+  bioEs?: string
+  email?: string
+  imageUrl?: string
+}
+
+function MemberCard({ member, reverse }: { member: BoardMember; reverse: boolean }) {
   const { language } = useLanguage()
+  const [expanded, setExpanded] = useState(false)
+  const isEs = language === 'es'
 
-  const commissioners = [
-    {
-      id: 1,
-      nameEn: 'Dr. Rajesh Kumar',
-      nameEs: 'Dr. Rajesh Kumar',
-      titleEn: 'Honorary Commissioner',
-      titleEs: 'Comisionado Honorario',
-      image: 'https://via.placeholder.com/300x300?text=Commissioner1',
-    },
-    {
-      id: 2,
-      nameEn: 'Señora Carmen Ruiz',
-      nameEs: 'Señora Carmen Ruiz',
-      titleEn: 'Honorary Commissioner',
-      titleEs: 'Comisionada Honoraria',
-      image: 'https://via.placeholder.com/300x300?text=Commissioner2',
-    },
-    {
-      id: 3,
-      nameEn: 'Mr. Arjun Singh',
-      nameEs: 'Sr. Arjun Singh',
-      titleEn: 'Honorary Commissioner',
-      titleEs: 'Comisionado Honorario',
-      image: 'https://via.placeholder.com/300x300?text=Commissioner3',
-    },
-  ]
+  const position = isEs && member.positionEs ? member.positionEs : member.position
+  const bio = isEs && member.bioEs ? member.bioEs : member.bio
+
+  return (
+    <div
+      className={`grid grid-cols-1 gap-8 items-start ${
+        reverse ? 'md:grid-cols-[1fr_16rem]' : 'md:grid-cols-[16rem_1fr]'
+      }`}
+    >
+      {/* Image */}
+      <div className={`relative w-full h-72 ${reverse ? 'md:order-2' : 'md:order-1'}`}>
+        {member.imageUrl ? (
+          <Image src={member.imageUrl} alt={member.name} fill className="object-cover" />
+        ) : (
+          <div className="w-full h-full bg-gris-neutro" />
+        )}
+      </div>
+
+      {/* Text */}
+      <div className={reverse ? 'md:order-1 md:text-right' : 'md:order-2'}>
+        <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino pb-3 border-b-2 border-azul-marino">
+          {member.name}
+        </h2>
+
+        {position && (
+          <p className="font-montserrat font-bold text-xs uppercase tracking-widest text-azul-marino mt-4 mb-3">
+            {position}
+          </p>
+        )}
+
+        {(member.company || member.companyPosition) && (
+          <p className="font-open-sans text-sm text-naranja-icc mb-4">
+            {member.companyPosition}
+            {member.companyPosition && member.company ? ', ' : ''}
+            {member.company}
+          </p>
+        )}
+
+        {bio && (
+          <>
+            <p className={`font-open-sans text-gray-700 leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}>
+              {bio}
+            </p>
+
+            {member.email && expanded && (
+              <a href={`mailto:${member.email}`} className="block text-naranja-icc text-sm mt-2 hover:underline">
+                {member.email}
+              </a>
+            )}
+
+            <button
+              onClick={() => setExpanded(!expanded)}
+              className={`mt-4 w-10 h-10 border border-gray-300 flex items-center justify-center hover:border-naranja-icc hover:text-naranja-icc transition-colors text-gray-500 ${reverse ? 'md:ml-auto' : ''}`}
+              aria-label={expanded ? 'Show less' : 'Show more'}
+            >
+              <span className={`inline-block transition-transform ${expanded ? 'rotate-180' : ''}`}>v</span>
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function HonoraryCommissionersPage({ members }: { members: BoardMember[] }) {
+  const { language } = useLanguage()
 
   return (
     <div>
       {/* Hero Section */}
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
-          {/* <Image
+          <Image
             src="https://www.amchamspain.com/data/webp/advocacy-ret2923-b694dd717820137c2b068053b8e450f3.webp"
-            alt="commissionalHero"
+            alt="tiesHero"
             fill
             className="object-cover"
             priority={true}
-          /> */}
+          />
           <div className="absolute inset-0 bg-opacity-50" />
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
@@ -54,47 +110,12 @@ export function HonoraryCommissionersPage() {
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="text-center mb-16">
-            <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-6">
-              {language === 'es' ? 'Distinguidos Líderes' : 'Distinguished Leaders'}
-            </h2>
-            <p className="font-open-sans text-gray-700 text-lg max-w-3xl mx-auto leading-relaxed">
-              {language === 'es'
-                ? 'Nuestros Comisionados Honorarios son destacadas personalidades que proporcionan asesoramiento estratégico y apoyo a la Cámara.'
-                : 'Our Honorary Commissioners are distinguished personalities who provide strategic advice and support to the Chamber.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Commissioners Grid */}
-      <section className="py-16 md:py-24 bg-gris-neutro">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {commissioners.map((commissioner) => (
-              <div key={commissioner.id} className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-                <div className="relative w-full h-64">
-                  {/* <Image
-                    src={commissioner.image}
-                    alt={language === 'es' ? commissioner.nameEs : commissioner.nameEn}
-                    fill
-                    className="object-cover"
-                  /> */}
-                </div>
-                <div className="p-6 text-center">
-                  <h3 className="font-montserrat font-bold text-xl mb-2">
-                    {language === 'es' ? commissioner.nameEs : commissioner.nameEn}
-                  </h3>
-                  <p className="font-open-sans text-verde-icc font-semibold">
-                    {language === 'es' ? commissioner.titleEs : commissioner.titleEn}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+            {/* Members List */}
+      <section className="max-w-7xl mx-auto px-6 md:px-12 py-16 md:py-24">
+        <div className="space-y-20">
+          {members.map((member, index) => (
+            <MemberCard key={member._id} member={member} reverse={index % 2 === 1} />
+          ))}
         </div>
       </section>
     </div>

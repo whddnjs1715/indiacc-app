@@ -25,15 +25,14 @@ export function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    // 여기서 API 호출 또는 이메일 전송
+    
     console.log('Form submitted:', formData)
     setSubmitted(true)
     
-    // 3초 후 폼 초기화
-    setTimeout(() => {
-      setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
-      setSubmitted(false)
-    }, 3000)
+    // setTimeout(() => {
+    //   setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+    //   setSubmitted(false)
+    // }, 3000)
   }
 
   return (
@@ -77,9 +76,6 @@ export function ContactPage() {
                 
                 {/* Address */}
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-naranja-icc rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-xl">📍</span>
-                  </div>
                   <div>
                     <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
                       {language === 'es' ? 'Dirección' : 'Address'}
@@ -94,9 +90,6 @@ export function ContactPage() {
 
                 {/* Phone */}
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-verde-icc rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-xl">📞</span>
-                  </div>
                   <div>
                     <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
                       {language === 'es' ? 'Teléfono' : 'Phone'}
@@ -108,9 +101,6 @@ export function ContactPage() {
 
                 {/* Email */}
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-azul-marino rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-xl">✉️</span>
-                  </div>
                   <div>
                     <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
                       {language === 'es' ? 'Correo Electrónico' : 'Email'}
@@ -122,9 +112,6 @@ export function ContactPage() {
 
                 {/* Office Hours */}
                 <div className="flex gap-4">
-                  <div className="w-12 h-12 bg-naranja-icc rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-xl">🕐</span>
-                  </div>
                   <div>
                     <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
                       {language === 'es' ? 'Horario de Oficina' : 'Office Hours'}
@@ -133,39 +120,6 @@ export function ContactPage() {
                       {language === 'es' ? 'Lunes - Viernes' : 'Monday - Friday'}
                     </p>
                     <p className="font-open-sans text-gray-700">9:00 AM - 6:00 PM</p>
-                  </div>
-                </div>
-
-                {/* Social Links */}
-                <div>
-                  <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-4">
-                    {language === 'es' ? 'Síguenos' : 'Follow Us'}
-                  </h3>
-                  <div className="flex gap-4">
-                    <a
-                      href="https://instagram.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-naranja-icc rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all"
-                    >
-                      📷
-                    </a>
-                    <a
-                      href="https://linkedin.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-azul-marino rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all"
-                    >
-                      in
-                    </a>
-                    <a
-                      href="https://facebook.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-10 h-10 bg-verde-icc rounded-full flex items-center justify-center text-white hover:bg-opacity-90 transition-all"
-                    >
-                      f
-                    </a>
                   </div>
                 </div>
               </div>
@@ -323,60 +277,6 @@ export function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-4xl mx-auto px-6 md:px-12">
-          <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-12 text-center">
-            {language === 'es' ? 'Preguntas Frecuentes' : 'Frequently Asked Questions'}
-          </h2>
-
-          <div className="space-y-6">
-            
-            {/* FAQ Item 1 */}
-            <div className="bg-gris-neutro rounded-lg p-6">
-              <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
-                {language === 'es'
-                  ? '¿Cómo puedo convertirme en miembro?'
-                  : 'How can I become a member?'}
-              </h3>
-              <p className="font-open-sans text-gray-700">
-                {language === 'es'
-                  ? 'Puedes solicitar membresía completando nuestro formulario en línea o contactándonos directamente. Nuestro equipo te guiará a través del proceso.'
-                  : 'You can apply for membership by completing our online form or contacting us directly. Our team will guide you through the process.'}
-              </p>
-            </div>
-
-            {/* FAQ Item 2 */}
-            <div className="bg-gris-neutro rounded-lg p-6">
-              <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
-                {language === 'es'
-                  ? '¿Cuál es el costo de la membresía?'
-                  : 'What is the membership cost?'}
-              </h3>
-              <p className="font-open-sans text-gray-700">
-                {language === 'es'
-                  ? 'Las cuotas de membresía varían según el tipo de miembro. Contáctanos para obtener detalles específicos sobre precios.'
-                  : 'Membership fees vary depending on membership type. Contact us for specific pricing details.'}
-              </p>
-            </div>
-
-            {/* FAQ Item 3 */}
-            <div className="bg-gris-neutro rounded-lg p-6">
-              <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
-                {language === 'es'
-                  ? '¿Con qué frecuencia se organizan eventos?'
-                  : 'How often are events organized?'}
-              </h3>
-              <p className="font-open-sans text-gray-700">
-                {language === 'es'
-                  ? 'Organizamos eventos regularmente, incluyendo conferencias, networking y seminarios. Consulta nuestro calendario de eventos para más información.'
-                  : 'We organize events regularly, including conferences, networking, and seminars. Check our events calendar for more information.'}
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
     </div>
   )
 }

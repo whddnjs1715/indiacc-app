@@ -2,9 +2,22 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
-// import { Events } from '@/components/sections/Events'
+import { SimpleCalendar } from './SimpleCalendar'
+import { EventGrid } from './EventGrid'
 
-export function EventsPage() {
+interface EventItem {
+  _id: string
+  date: string
+  type?: string
+  typeEs?: string
+  title: string
+  titleEs?: string
+  location?: string
+  slug: string
+  imageUrl?: string
+}
+
+export function EventsPage({ events }: { events: EventItem[] }) {
   const { t } = useLanguage()
 
   return (
@@ -33,18 +46,43 @@ export function EventsPage() {
         </div>
       </section>
 
-      {/* Events List */}
-      {/* <Events /> */}
-
-      {/* Calendar View (optional) */}
-      <section className="py-16 md:py-24 bg-gris-neutro">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-12">
-            Event Calendar
-          </h2>
-          {/* Calendar component */}
+      {/* Text Section */}
+      <section className="relative py-16 md:py-24 overflow-hidden">
+        {/* Background Image with Parallax */}
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: 'url(https://www.amchamspain.com/data/webp/2048x1142312-168df971fc8934d0c321df354605d1a6.webp)',
+            backgroundAttachment: 'fixed',
+          }}
+        >
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-opacity-40" />
+        </div>
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
+              Events Intro
+            </h2>
+            <div className="font-open-sans text-base md:text-lg leading-relaxed">
+              <p className="mb-4 text-black">
+                Events Intro TextEvents IntroEvents IntroEvents IntroEvents IntroEvents Intro
+              </p>
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* Calendar Section */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <SimpleCalendar />
+        </div>
+      </section>
+
+      {/* Events Grid */}
+      <EventGrid events={events} />
     </div>
   )
 }
