@@ -120,6 +120,7 @@ export function Header() {
                 <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
                   <MenuLink href="/members/membership" label={language === 'es' ? 'Membresía' : 'Membership'} />
                   <MenuLink href="/members/becomemember" label={language === 'es' ? 'Convertirse en Miembro' : 'Become a Member'} />
+                  <MenuLink href="/members/memberlist" label={language === 'es' ? 'Lista de Socios' : 'Member List'} />
                 </div>
               </div>
             </div>

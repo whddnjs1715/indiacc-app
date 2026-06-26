@@ -22,14 +22,14 @@ export function MembersSection() {
   ]
 
   return (
-    <section className="py-16 md:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <section className="pb-16 md:pb-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* In Figures */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20">
+        {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-20"> */}
 
           {/* Left: Image */}
-          <div>
+          {/* <div>
             <h2 className="font-montserrat font-bold text-4xl md:text-5xl text-azul-marino mb-8 leading-tight">
               {language === 'es' ? 'ICC en cifras' : 'ICC in figures'}
             </h2>
@@ -41,10 +41,10 @@ export function MembersSection() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </div> */}
 
           {/* Right: Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gris-neutro">
+          {/* <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gris-neutro">
             {stats.map((stat, index) => (
               <div key={index} className="px-6 py-8 text-center sm:text-left">
                 <div className="font-montserrat font-bold text-5xl md:text-6xl text-naranja-icc mb-3">
@@ -56,7 +56,7 @@ export function MembersSection() {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* New Members - Sliding Marquee */}
         <div>

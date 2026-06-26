@@ -105,6 +105,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               <MenuButton label={language === 'es' ? 'Miembros' : 'Members'} submenu="members">
                 <MenuLink href="/members/membership" label={language === 'es' ? 'Membresía' : 'Membership'} />
                 <MenuLink href="/members/becomemember" label={language === 'es' ? 'Convertirse en Miembro' : 'Become a Member'} />
+                <MenuLink href="/members/memberlist" label={language === 'es' ? 'Lista de Socios' : 'Member List'} />
               </MenuButton>
             </li>
 
