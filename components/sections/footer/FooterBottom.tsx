@@ -26,8 +26,8 @@ export function FooterBottom() {
             </h4>
             <div className="text-sm text-gray-300 leading-relaxed space-y-1">
               <p className="font-montserrat font-semibold text-white">Madrid</p>
-              <p>C/ Serrano 41, 4ª planta</p>
-              <p>28001 Madrid, Spain</p>
+              <p>Av. de Pío XII, 30</p>
+              <p>28016 Madrid, Spain</p>
               <a href="tel:+34911234567" className="block text-naranja-icc hover:text-white transition-colors">
                 +34 91 123 4567
               </a>

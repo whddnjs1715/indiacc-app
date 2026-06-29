@@ -40,6 +40,20 @@ export function MembersPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     console.log('Member registration:', formData)
+    // TODO: 여기에 이메일 발송 API 호출 등 추가 가능
+    // await fetch('/api/member', { method: 'POST', body: JSON.stringify(formData) })
+
+    // 2) docx 다운로드 트리거
+    const link = document.createElement('a')
+    link.href = '/membership_form_en.docx'
+    link.download = 'membership_form_en.docx'
+    if(language === 'es'){
+      link.href = '/membership_form_es.docx'
+      link.download = 'membership_form_es.docx'
+    }
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
   }
 
   return (

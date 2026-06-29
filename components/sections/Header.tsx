@@ -81,7 +81,7 @@ export function Header() {
                 <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
                 <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
                 <a 
-                  href="/pdfform.pdf"
+                  href="/bylaws.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
