@@ -45,11 +45,11 @@ export function MembersPage() {
 
     // 2) docx 다운로드 트리거
     const link = document.createElement('a')
-    link.href = '/membership_form_en.docx'
-    link.download = 'membership_form_en.docx'
+    link.href = '/membership_form_en.pdf'
+    link.download = 'membership_form_en.pdf'
     if(language === 'es'){
-      link.href = '/membership_form_es.docx'
-      link.download = 'membership_form_es.docx'
+      link.href = '/membership_form_es.pdf'
+      link.download = 'membership_form_es.pdf'
     }
     document.body.appendChild(link)
     link.click()

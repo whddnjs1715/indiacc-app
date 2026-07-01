@@ -105,8 +105,7 @@ export function ContactPage() {
                     <h3 className="font-montserrat font-bold text-lg text-azul-marino mb-2">
                       {language === 'es' ? 'Correo Electrónico' : 'Email'}
                     </h3>
-                    <p className="font-open-sans text-gray-700">info@indospaincc.org</p>
-                    <p className="font-open-sans text-gray-700">events@indospaincc.org</p>
+                    <p className="font-open-sans text-gray-700">indiacc2024@gmail.com</p>
                   </div>
                 </div>
 

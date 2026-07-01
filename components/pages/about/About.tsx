@@ -41,7 +41,7 @@ export function AboutPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: 'url(https://www.amchamspain.com/data/webp/2048x1142312-168df971fc8934d0c321df354605d1a6.webp)',
+            backgroundImage: 'url(/spainindiadotbackground.jpeg)',
             backgroundAttachment: 'fixed',
           }}
         >

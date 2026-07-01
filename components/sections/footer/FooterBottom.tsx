@@ -31,8 +31,8 @@ export function FooterBottom() {
               <a href="tel:+34911234567" className="block text-naranja-icc hover:text-white transition-colors">
                 +34 91 123 4567
               </a>
-              <a href="mailto:info@indospaincc.org" className="block text-naranja-icc hover:text-white transition-colors">
-                info@indospaincc.org
+              <a href="mailto:indiacc2024@gmail.com" className="block text-naranja-icc hover:text-white transition-colors">
+                indiacc2024@gmail.com
               </a>
             </div>
           </div>
@@ -49,8 +49,8 @@ export function FooterBottom() {
               <a href="tel:+911123456789" className="block text-naranja-icc hover:text-white transition-colors">
                 +91 11 2345 6789
               </a>
-              <a href="mailto:delhi@indospaincc.org" className="block text-naranja-icc hover:text-white transition-colors">
-                delhi@indospaincc.org
+              <a href="mailto:indiacc2024@gmail.com" className="block text-naranja-icc hover:text-white transition-colors">
+                indiacc2024@gmail.com
               </a>
             </div>
           </div>
