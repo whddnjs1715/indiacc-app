@@ -75,11 +75,11 @@ export function EventsPage({ events }: { events: EventItem[] }) {
       </section>
 
       {/* Calendar Section */}
-      <section className="py-16 md:py-24 bg-white">
+      {/* <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <SimpleCalendar />
         </div>
-      </section>
+      </section> */}
 
       {/* Events Grid */}
       <EventGrid events={events} />

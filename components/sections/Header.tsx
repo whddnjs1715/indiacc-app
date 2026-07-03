@@ -96,15 +96,10 @@ export function Header() {
               {/* Events - Dropdown */}
               <div className="relative group">
                 <button className="font-montserrat font-bold text-sm sm:text-base md:text-lg text-azul-marino hover:text-naranja-icc transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer">
-                  {language === 'es' ? 'Eventos' : 'Events'}
+                  <a href="/events">
+                    {language === 'es' ? 'Eventos' : 'Events'}
+                  </a>
                 </button>
-
-                {/* Dropdown */}
-                <div className="absolute left-0 top-full pt-3 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
-                    <MenuLink href="/events" label={language === 'es' ? 'Eventos' : 'Events'} />
-                  </div>
-                </div>
               </div>
 
               {/* Members - Dropdown */}
@@ -127,31 +122,21 @@ export function Header() {
               {/* News - Dropdown */}
               <div className="relative group">
                 <button className="font-montserrat font-bold text-sm sm:text-base md:text-lg text-azul-marino hover:text-naranja-icc transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer">
-                  {language === 'es' ? 'Noticias' : 'News'}
-                  <i className="arrow_carrot-down inline-block text-xs transition-transform group-hover:rotate-180"></i>
+                  <a href="/news">
+                    {language === 'es' ? 'Noticias' : 'News'}
+                    <i className="arrow_carrot-down inline-block text-xs transition-transform group-hover:rotate-180"></i>
+                  </a>
                 </button>
-
-                {/* Dropdown */}
-                <div className="absolute left-0 top-full pt-3 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
-                    <MenuLink href="/news" label={language === 'es' ? 'Noticias' : 'News'} />
-                  </div>
-                </div>
               </div>
 
               {/* Contact - Dropdown */}
               <div className="relative group">
                 <button className="font-montserrat font-bold text-sm sm:text-base md:text-lg text-azul-marino hover:text-naranja-icc transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer">
-                  {language === 'es' ? 'Contacto' : 'Contact'}
-                  <i className="arrow_carrot-down inline-block text-xs transition-transform group-hover:rotate-180"></i>
+                  <a href="/contact">
+                    {language === 'es' ? 'Contacto' : 'Contact'}
+                    <i className="arrow_carrot-down inline-block text-xs transition-transform group-hover:rotate-180"></i>
+                  </a>
                 </button>
-
-                {/* Dropdown */}
-                <div className="absolute left-0 top-full pt-3 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                  <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
-                    <MenuLink href="/contact" label={language === 'es' ? 'Formulario de Contacto' : 'Contact Form'} />
-                  </div>
-                </div>
               </div>
             </div>
             {/* Menu Button */}

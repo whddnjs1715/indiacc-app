@@ -127,11 +127,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               in
             </a>
           </div>
-
-          {/* Footer Info */}
-          <div className="absolute bottom-8 left-0 right-0 text-center text-sm text-white text-opacity-70">
-            <p>© 2026 IndSpain Chamber</p>
-          </div>
         </div>
       </div>
 
