@@ -63,18 +63,6 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <div className="relative h-full flex flex-col justify-center items-center px-6 md:px-12 py-20">
           {/* Navigation Links */}
           <ul className="space-y-8 text-center w-full">
-            
-            {/* Home */}
-            <li>
-              <Link 
-                href="/" 
-                onClick={onClose}
-                className="text-xl sm:text-2xl md:text-3xl font-montserrat font-bold text-white hover:text-naranja-icc transition-colors"
-              >
-                {language === 'es' ? 'Inicio' : 'Home'}
-              </Link>
-            </li>
-
             {/* About ICC with Submenu */}
             <li>
               <MenuButton label={language === 'es' ? 'Acerca de ICC' : 'About ICC'} submenu="about">

@@ -24,30 +24,19 @@ export function FooterBottom() {
             <h4 className="font-montserrat font-bold text-base mb-4">
               {language === 'es' ? 'Cámara de Comercio India-España' : 'India-Spain Chamber of Commerce'}
             </h4>
+          </div>
+
+          {/* Col 2: New Delhi Office */}
+          <div>
+            <h4 className="font-montserrat font-bold text-base mb-4">
+              {language === 'es' ? 'España' : 'Spain'}
+            </h4>
             <div className="text-sm text-gray-300 leading-relaxed space-y-1">
               <p className="font-montserrat font-semibold text-white">Madrid</p>
               <p>Av. de Pío XII, 30</p>
               <p>28016 Madrid, Spain</p>
               <a href="tel:+34911234567" className="block text-naranja-icc hover:text-white transition-colors">
                 +34 91 123 4567
-              </a>
-              <a href="mailto:indiacc2024@gmail.com" className="block text-naranja-icc hover:text-white transition-colors">
-                indiacc2024@gmail.com
-              </a>
-            </div>
-          </div>
-
-          {/* Col 2: New Delhi Office */}
-          <div>
-            <h4 className="font-montserrat font-bold text-base mb-4">
-              {language === 'es' ? 'India' : 'India'}
-            </h4>
-            <div className="text-sm text-gray-300 leading-relaxed space-y-1">
-              <p className="font-montserrat font-semibold text-white">New Delhi</p>
-              <p>Connaught Place, 5th Floor</p>
-              <p>New Delhi 110 001, India</p>
-              <a href="tel:+911123456789" className="block text-naranja-icc hover:text-white transition-colors">
-                +91 11 2345 6789
               </a>
               <a href="mailto:indiacc2024@gmail.com" className="block text-naranja-icc hover:text-white transition-colors">
                 indiacc2024@gmail.com

@@ -54,12 +54,12 @@ export function Header() {
                 height={60}
               />
               <div>
-                <div className={`font-montserrat font-bold text-sm sm:text-base md:text-lg ${
+                <div className={`font-montserrat font-bold text-base sm:text-lg md:text-xl ${
                   menuOpen ? 'text-white' : 'text-azul-marino'
                 }`}>
                   {t('logo.name')}
                 </div>
-                <div className={`text-xs font-open-sans hidden md:block ${
+                <div className={`text-sm font-open-sans hidden md:block ${
                   menuOpen ? 'text-white' : 'text-naranja-icc'
                 }`}>
                   {t('logo.sub')}
@@ -76,20 +76,20 @@ export function Header() {
                 </button>
                 {/* Dropdown */}
                 <div className="absolute left-0 top-full pt-3 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
-                  <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
-                  <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
-                  <a 
-                    href="/bylaws.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
-                  >
-                    {language === 'es' ? 'Estatutos' : 'Bylaws'}
-                  </a>
-                  <MenuLink href="/about/board-members" label={language === 'es' ? 'Junta Directiva y Equipo' : 'Board Members & Team'} />
-                  <MenuLink href="/about/honorary-commissioners" label={language === 'es' ? 'Comisionados Honorarios' : 'Honorary commissioners'} />
-                </div>
+                  <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+                    <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
+                    <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
+                    <a 
+                      href="/bylaws.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
+                    >
+                      {language === 'es' ? 'Estatutos' : 'Bylaws'}
+                    </a>
+                    <MenuLink href="/about/board-members" label={language === 'es' ? 'Junta Directiva y Equipo' : 'Board Members & Team'} />
+                    <MenuLink href="/about/honorary-commissioners" label={language === 'es' ? 'Comisionados Honorarios' : 'Honorary commissioners'} />
+                  </div>
                 </div>
               </div>
 
