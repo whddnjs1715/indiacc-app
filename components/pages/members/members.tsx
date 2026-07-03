@@ -83,6 +83,16 @@ export function MembersPage() {
       {/* Registration Form */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-4xl mx-auto px-6 md:px-12">
+          <div className="text-center mb-8">
+            <a
+              href={isEs ? '/membership_form_es.pdf' : '/membership_form_en.pdf'}
+              download
+              className="inline-flex items-center gap-2 px-8 py-3 border-2 border-naranja-icc text-naranja-icc font-montserrat font-bold rounded hover:bg-naranja-icc hover:text-white transition-all"
+            >
+              {isEs ? 'Descargar Acuerdo de Membresía' : 'Download Membership Agreement'}
+            </a>
+          </div>
+
           <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino mb-10 text-center">
             {isEs ? 'Registro de Miembro' : 'Member Registration'}
           </h2>
