@@ -17,7 +17,7 @@ export const translations = {
     },
     logo: {
       name: 'IndChamSpain',
-      sub: 'India · Spain Chamber of Commerce',
+      sub: 'Indian Chamber of Commerce in Spain',
     },
     about: {
       logo: 'About Us'
@@ -84,7 +84,7 @@ export const translations = {
     },
     logo: {
       name: 'IndChamSpain',
-      sub: 'Cámara de Comercio India · España',
+      sub: 'Cámara de Comercio de la India en España',
     },
     about: {
       logo: 'Sobre nosotros'

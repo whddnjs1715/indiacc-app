@@ -29,7 +29,7 @@ export function AboutSection() {
           {/* Left - Text Content */}
           <div className="text-white">
             <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              About IndSpain Chamber
+              {t('logo.sub')}
             </h2>
 
             {/* Description with See More */}
