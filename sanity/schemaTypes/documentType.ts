@@ -33,8 +33,7 @@ export const documentType = defineType({
       options: {
         list: [
           { title: 'Membership', value: 'membership' },
-          { title: 'Guidelines', value: 'guidelines' },
-          { title: 'Brochure', value: 'brochure' },
+          { title: 'bylaws ', value: 'bylaws' },
         ],
       },
     }),

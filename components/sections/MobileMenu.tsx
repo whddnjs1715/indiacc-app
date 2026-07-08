@@ -2,29 +2,26 @@
 
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import type { ReactNode } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
+import { getDocumentsByCategory } from '@/lib/sanity'
 
 interface MobileMenuProps {
   isOpen: boolean
   onClose: () => void
 }
 
-interface MenuLinkProps {
-  href: string
-  label: string
-}
-
-interface MenuButtonProps {
-  label: string
-  submenu: string
-  children: ReactNode
+interface DownloadDoc {
+  _id: string
+  title: string
+  titleEs?: string
+  file: { asset: { url: string } }
 }
 
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const { t, language } = useLanguage()
   const [expandedMenu, setExpandedMenu] = useState<string | null>(null)
   const [headerHeight, setHeaderHeight] = useState<number>(80)
+  const [bylawsUrl, setBylawsUrl] = useState<string | null>(null)
 
   useEffect(() => {
     const updateHeight = (): void => {
@@ -41,6 +38,14 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       setExpandedMenu(null)
     }
   }, [isOpen])
+
+  useEffect(() => {
+    getDocumentsByCategory('bylaws')
+      .then((docs: DownloadDoc[]) => {
+        if (docs.length > 0) setBylawsUrl(docs[0].file.asset.url)
+      })
+      .catch(console.error)
+  }, [])
 
   if (!isOpen) return null
 
@@ -103,7 +108,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                 <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
                 <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
                 <Link 
-                  href="/bylaws.pdf"
+                  href={bylawsUrl ?? '/bylaws.pdf'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-lg sm:text-lg md:text-xl md:text-5xl font-montserrat font-bold text-naranja-icc hover:text-white transition-colors"

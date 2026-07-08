@@ -5,11 +5,20 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { MobileMenu } from './MobileMenu'
+import { getDocumentsByCategory } from '@/lib/sanity'
+
+interface DownloadDoc {
+  _id: string
+  title: string
+  titleEs?: string
+  file: { asset: { url: string } }
+}
 
 export function Header() {
   const { t, language, switchLanguage } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [bylawsUrl, setBylawsUrl] = useState<string | null>(null)
 
   function MenuLink({ href, label }: { href: string; label: string }) {
     return (
@@ -29,6 +38,14 @@ export function Header() {
 
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  useEffect(() => {
+    getDocumentsByCategory('bylaws')
+      .then((docs: DownloadDoc[]) => {
+        if (docs.length > 0) setBylawsUrl(docs[0].file.asset.url)
+      })
+      .catch(console.error)
   }, [])
 
   return (
@@ -146,7 +163,7 @@ export function Header() {
                       <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
                       <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
                       <a 
-                        href="/bylaws.pdf"
+                        href={bylawsUrl ?? '/bylaws.pdf'}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
