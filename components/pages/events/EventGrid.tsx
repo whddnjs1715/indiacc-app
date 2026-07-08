@@ -110,7 +110,7 @@ export function EventGrid({ events }: { events: EventItem[] }) {
                     {/* Location */}
                     {event.location && (
                       <p className="font-open-sans text-sm text-gray-200 mt-2">
-                        📍 {event.location}
+                        {event.location}
                       </p>
                     )}
                   </div>

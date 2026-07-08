@@ -116,6 +116,26 @@ export async function getBoardMembers() {
   }`)
 }
 
+export async function getMemberCompanies() {
+  return await client.fetch(`*[_type == "memberCompany"] | order(name asc) {
+    _id,
+    name,
+    sector,
+    url,
+    "logoUrl": logo.asset->url,
+    showOnMain
+  }`)
+}
+
+export async function getMainPageLogos() {
+  return await client.fetch(`*[_type == "memberCompany" && showOnMain == true] | order(name asc) {
+    _id,
+    name,
+    url,
+    "logoUrl": logo.asset->url
+  }`)
+}
+
 export async function getEvents() {
   return await client.fetch(`*[_type == "event"]`)
 }

@@ -16,7 +16,14 @@ interface EventItem {
   slug: string
 }
 
-export function MainPage({ events }: { events: EventItem[] }) {
+interface MemberLogo {
+  _id: string
+  name: string
+  url?: string
+  logoUrl?: string
+}
+
+export function MainPage({ events, memberLogos }: { events: EventItem[], memberLogos: MemberLogo[] }) {
     // Hero Section, Three Pillars, About, Stats, Events, Committees, Members, Newsletter 등
   return (
     <div>
@@ -27,7 +34,7 @@ export function MainPage({ events }: { events: EventItem[] }) {
       {/* Events Section */}
       <EventSection events={events}/>
       {/* Members Section */}
-      <MembersSection/>
+      <MembersSection memberLogos={memberLogos}/>
     </div>
   )
 }

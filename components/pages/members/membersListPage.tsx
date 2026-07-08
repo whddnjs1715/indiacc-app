@@ -16,74 +16,38 @@ interface Sector {
   companies: Company[]
 }
 
-export function MembersListPage() {
+interface MemberCompany {
+  _id: string
+  name: string
+  sector: string
+  url?: string
+  logoUrl?: string
+}
+
+// 섹터 라벨 매핑 (스키마 value → 표시명)
+const SECTOR_LABELS: Record<string, { en: string; es: string }> = {
+  construction: { en: 'Construction', es: 'Construcción' },
+  energy: { en: 'Energy', es: 'Energía' },
+  entertainment: { en: 'Entertainment', es: 'Entretenimiento' },
+  pharma: { en: 'Pharma & Medical', es: 'Farma y Médico' },
+  retail: { en: 'Retail', es: 'Gran Consumo' },
+  it: { en: 'IT / Telecommunications', es: 'IT / Telecomunicaciones' },
+  industry: { en: 'Industry', es: 'Industria' },
+  realestate: { en: 'Real Estate', es: 'Inmobiliaria' },
+  institutions: { en: 'Institutions', es: 'Instituciones' },
+  professional: { en: 'Professional Services', es: 'Servicios Profesionales' },
+  other: { en: 'Other', es: 'Otros' },
+}
+
+export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
   const { language } = useLanguage()
   const isEs = language === 'es'
-
-  // 섹터 + 회사 데이터 (나중에 Sanity로 교체 가능)
-  const sectors: Sector[] = [
-    {
-      id: 'construction',
-      labelEn: 'Construction',
-      labelEs: 'Construcción',
-      companies: [
-        { name: 'ABERTIS INFRAESTRUCTURAS', url: 'https://www.abertis.com' },
-        { name: 'ACCIONA', url: 'https://www.acciona.es' },
-        { name: 'ACS', url: 'https://www.grupoacs.com' },
-        { name: 'AECOM', url: 'https://www.aecom.com' },
-        { name: 'FERROVIAL', url: 'https://www.ferrovial.com' },
-      ],
-    },
-    {
-      id: 'energy',
-      labelEn: 'Energy',
-      labelEs: 'Energía',
-      companies: [
-        { name: 'IBERDROLA', url: 'https://www.iberdrola.es' },
-        { name: 'REPSOL', url: 'https://www.repsol.com' },
-      ],
-    },
-    {
-      id: 'it',
-      labelEn: 'IT / Telecommunications',
-      labelEs: 'IT / Telecomunicaciones',
-      companies: [
-        { name: 'AMAZON WEB SERVICES', url: 'https://www.aws.amazon.com' },
-        { name: 'GOOGLE', url: 'https://www.google.es' },
-        { name: 'IBM', url: 'https://www.ibm.com/es' },
-        { name: 'MICROSOFT', url: 'https://www.microsoft.com' },
-      ],
-    },
-    {
-      id: 'institutions',
-      labelEn: 'Institutions',
-      labelEs: 'Instituciones',
-      companies: [
-        { name: 'IE UNIVERSITY', url: 'https://www.ie.edu' },
-        { name: 'IESE BUSINESS SCHOOL', url: 'https://www.iese.edu' },
-      ],
-    },
-    {
-      id: 'professional',
-      labelEn: 'Professional Services',
-      labelEs: 'Servicios Profesionales',
-      companies: [
-        { name: 'DELOITTE', url: 'https://www.deloitte.es' },
-        { name: 'EY', url: 'https://www.ey.com' },
-        { name: 'KPMG', url: 'https://www.kpmg.com' },
-        { name: 'PRICEWATERHOUSE COOPERS', url: 'https://www.pwc.es' },
-      ],
-    },
-  ]
-
   const [activeSector, setActiveSector] = useState<string | null>(null) // null = See All
+  const sectors = Array.from(new Set(companies.map((c) => c.sector)))
 
-  // 표시할 회사 목록 (전체 또는 선택 섹터)
-  const displayedCompanies: Company[] = activeSector
-    ? sectors.find((s) => s.id === activeSector)?.companies ?? []
-    : sectors
-        .flatMap((s) => s.companies)
-        .sort((a, b) => a.name.localeCompare(b.name))
+  const displayed = activeSector
+    ? companies.filter((c) => c.sector === activeSector)
+    : companies
 
   return (
     <div>
@@ -110,32 +74,36 @@ export function MembersListPage() {
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* See All */}
-          {/* <button
+          <button
             onClick={() => setActiveSector(null)}
             className={`font-montserrat text-sm mb-10 transition-colors ${
               activeSector === null
-                ? 'text-naranja-icc font-bold underline'
-                : 'text-gray-500 hover:text-naranja-icc underline'
+                ? 'text-naranja-icc font-bold'
+                : 'text-gray-500 hover:text-naranja-icc'
             }`}
           >
             {isEs ? 'Ver Todos' : 'See All'}
-          </button> */}
+          </button>
 
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-12">
             {/* Left: Sectors */}
             <div>
               <ul className="space-y-4">
-                {sectors.map((sector) => (
-                  <li key={sector.id}>
+                {sectors.map((sectorId) => (
+                  <li key={sectorId}>
                     <button
-                      onClick={() => setActiveSector(sector.id)}
+                      onClick={() => setActiveSector(sectorId)}
                       className={`font-montserrat text-left transition-colors text-lg ${
-                        activeSector === sector.id
+                        activeSector === sectorId
                           ? 'text-naranja-icc font-bold'
                           : 'text-azul-marino hover:text-naranja-icc'
                       }`}
                     >
-                      {isEs ? sector.labelEs : sector.labelEn}
+                      {SECTOR_LABELS[sectorId]
+                        ? isEs
+                          ? SECTOR_LABELS[sectorId].es
+                          : SECTOR_LABELS[sectorId].en
+                        : sectorId}
                     </button>
                   </li>
                 ))}
@@ -144,12 +112,12 @@ export function MembersListPage() {
 
             {/* Right: Companies */}
             <div className="lg:border-l lg:border-gris-neutro lg:pl-12">
-              {displayedCompanies.length === 0 ? (
+              {displayed.length === 0 ? (
                 <p className="text-gray-500">{isEs ? 'No hay socios.' : 'No partners.'}</p>
               ) : (
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-4">
-                  {displayedCompanies.map((company, index) => (
-                    <li key={index} className="flex items-start gap-3">
+                  {displayed.map((company) => (
+                    <li key={company._id} className="flex items-start gap-3">
                       <span className="text-naranja-icc mt-1.5 text-xs">●</span>
                       {company.url ? (
                         <a
