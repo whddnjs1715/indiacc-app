@@ -131,7 +131,7 @@ export function Header() {
               {/* Logo */}
               <Link href="/" className="flex items-center gap-3 flex-shrink-0">
                 <Image 
-                  src="/Logo.jpg" 
+                  src="/LOGO_ICC.svg" 
                   alt="IndSpain Chamber" 
                   width={60} 
                   height={60}

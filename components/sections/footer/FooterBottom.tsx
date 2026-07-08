@@ -15,14 +15,14 @@ export function FooterBottom() {
           {/* Col 1: Chamber + Logo + Madrid Office */}
           <div>
             <Image
-              src="/Logo.jpg"
+              src="/LOGO_ICC.svg"
               alt="IndSpain Chamber"
               width={60}
               height={60}
               className="mb-4"
             />
             <h4 className="font-montserrat font-bold text-base mb-4">
-              {language === 'es' ? 'Cámara de Comercio India-España' : 'India-Spain Chamber of Commerce'}
+              ICC in Spain
             </h4>
           </div>
 
