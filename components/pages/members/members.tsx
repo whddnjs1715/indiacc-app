@@ -2,11 +2,20 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { getDocumentsByCategory } from '@/lib/sanity'
+
+interface DownloadDoc {
+  _id: string
+  title: string
+  titleEs?: string
+  file: { asset: { url: string } }
+}
 
 export function MembersPage() {
   const { t, language } = useLanguage()
   const isEs = language === 'es'
+  const [membershipDocs, setMembershipDocs] = useState<DownloadDoc[]>([])
 
   const [formData, setFormData] = useState({
     membershipType: '',
@@ -37,24 +46,31 @@ export function MembersPage() {
     }))
   }
 
+  const getFormUrl = (): string => {
+    const langKey = isEs ? 'ES' : 'EN'
+    const doc = membershipDocs.find((d) => d.title.toUpperCase().includes(langKey))
+
+    if (doc?.file.asset.url) {
+      // Sanity CDN: ?dl= 붙이면 강제 다운로드 + 파일명 지정
+      const filename = isEs ? 'membership_form_es.pdf' : 'membership_form_en.pdf'
+      return `${doc.file.asset.url}?dl=${filename}`
+    }
+
+    return isEs ? '/membership_form_es.pdf' : '/membership_form_en.pdf'
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     console.log('Member registration:', formData)
     // TODO: 여기에 이메일 발송 API 호출 등 추가 가능
     // await fetch('/api/member', { method: 'POST', body: JSON.stringify(formData) })
-
-    // 2) docx 다운로드 트리거
-    const link = document.createElement('a')
-    link.href = '/membership_form_en.pdf'
-    link.download = 'membership_form_en.pdf'
-    if(language === 'es'){
-      link.href = '/membership_form_es.pdf'
-      link.download = 'membership_form_es.pdf'
-    }
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
   }
+
+  useEffect(() => {
+    getDocumentsByCategory('membership')
+      .then(setMembershipDocs)
+      .catch(console.error)
+  }, [])
 
   return (
     <div>
@@ -85,12 +101,12 @@ export function MembersPage() {
         <div className="max-w-4xl mx-auto px-6 md:px-12">
           <div className="text-center mb-8">
             <a
-              href={isEs ? '/membership_form_es.pdf' : '/membership_form_en.pdf'}
+              href={getFormUrl()}
               download
               className="inline-flex items-center gap-2 px-8 py-3 border-2 border-naranja-icc text-naranja-icc font-montserrat font-bold rounded hover:bg-naranja-icc hover:text-white transition-all"
             >
               {isEs ? 'Descargar Acuerdo de Membresía' : 'Download Membership Agreement'}
-            </a>
+            </a>    
           </div>
 
           <h2 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino mb-10 text-center">
