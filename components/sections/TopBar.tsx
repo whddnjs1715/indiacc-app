@@ -18,7 +18,7 @@ export function TopBar() {
             {/* Social Media Links */}
             <div className="hidden md:flex items-center gap-3">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/indiacc.es?igsh=MTdqNTE4OTZ3NDhmeg=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-naranja-icc transition-colors"
@@ -29,7 +29,7 @@ export function TopBar() {
                 </svg>
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/indiacces/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-naranja-icc transition-colors"

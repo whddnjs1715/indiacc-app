@@ -9,7 +9,7 @@ export function IndoSpanishTiesPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
+      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <Image
             src="https://www.amchamspain.com/data/webp/advocacy-ret2923-b694dd717820137c2b068053b8e450f3.webp"
@@ -44,21 +44,48 @@ export function IndoSpanishTiesPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              Indo Spanish Ties
+              Bilateral relationship
             </h2>
             <div className="font-open-sans text-base md:text-lg leading-relaxed">
               <p className="mb-4 text-black">
-                IndSpain Chamber's main aim is to work to improve the competitiveness, productivity and internationalization of the Spanish and Indian economies.
+                India and Spain established diplomatic relations in 1956, followed in 1958
+                by the opening of Spain's resident embassy in New Delhi. The relationship has since
+                been reinforced through key milestones such as the 2012 Royal Visit to India and, most
+                recently, the Spain-India Dual Year in 2026 — marking the 70th anniversary of bilateral
+                relations and structured around three strategic pillars: Culture, Tourism and Artificial
+                Intelligence.
               </p>
               <p className="mb-4 text-black">
-                The Chamber carries out a crucial role in company networking between both countries. The wide range of events that the Chamber periodically organizes allows its partners to share information, grow more connected with other companies, and have access to high-ranking representatives of both local and national governments.
+                At the same time, Indian companies are showing a growing interest in expanding into
+                Europe, a market where Spain offers a privileged geographical position and serves as an
+                ideal gateway.
+                ICC was created to accelerate this connection, turning potential opportunities into real
+                partnerships with high mutual benefits.
               </p>
+              {/* Strategic Sectors */}
+              <h3 className="font-montserrat font-bold text-xl md:text-2xl text-azul-marino mt-8 mb-4">
+                Strategic Sectors
+              </h3>
               <p className="mb-4 text-black">
-                We are committed to fostering strong business relationships and creating opportunities for growth and collaboration between India and Spain.
+                We focus on key high-impact global sectors, including:
               </p>
-              <p className="mb-4 text-black">
-                Our mission is to be the bridge that connects businesses, entrepreneurs, and organizations in both countries, facilitating trade, investment, and cultural exchange.
-              </p>
+              <ul className="space-y-2 text-black">
+                <li className="flex items-center justify-center gap-2">
+                  <span className="text-naranja-icc">●</span> Technology & AI
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <span className="text-naranja-icc">●</span> International Trade
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <span className="text-naranja-icc">●</span> Energy & Sustainability
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <span className="text-naranja-icc">●</span> Infrastructure
+                </li>
+                <li className="flex items-center justify-center gap-2">
+                  <span className="text-naranja-icc">●</span> Startups & Innovation
+                </li>
+              </ul>
             </div>
           </div>
         </div>

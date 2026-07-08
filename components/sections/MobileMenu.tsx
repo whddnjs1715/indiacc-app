@@ -65,8 +65,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       <div>
         <button
           onClick={() => toggleMenu(submenu)}
-          className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors ${
-            isActive ? 'text-white' : 'text-naranja-icc hover:text-white'
+          className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors text-white ${
+            isActive ? '' : 'hover:text-naranja-icc'
           }`}
         >
           {label}
@@ -120,7 +120,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <li>
               <button
                 className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors ${
-                  expandedMenu === "events" ? 'text-white' : 'text-naranja-icc hover:text-white'
+                  expandedMenu === "events" ? 'text-white' : 'text-white hover:text-naranja-icc'
                 }`}
               >
                 <a href="/events">
@@ -143,7 +143,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <li>
               <button
                 className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors ${
-                  expandedMenu === "news" ? 'text-white' : 'text-naranja-icc hover:text-white'
+                  expandedMenu === "news" ? 'text-white' : 'text-white hover:text-naranja-icc'
                 }`}
               >
                 <a href="/news">
@@ -156,7 +156,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <li>
               <button
                 className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors ${
-                  expandedMenu === "contact" ? 'text-white' : 'text-naranja-icc hover:text-white'
+                  expandedMenu === "contact" ? 'text-white' : 'text-white hover:text-naranja-icc'
                 }`}
               >
                 <a href="/contact">

@@ -2,7 +2,6 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
-import { SimpleCalendar } from './SimpleCalendar'
 import { EventGrid } from './EventGrid'
 
 interface EventItem {
@@ -23,7 +22,7 @@ export function EventsPage({ events }: { events: EventItem[] }) {
   return (
     <div>
       {/* Hero */}
-      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
+      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div
             key={'index'}
             className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}

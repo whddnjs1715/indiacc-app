@@ -55,7 +55,7 @@ export function Membership() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
+      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <Image
             src="https://indospanishcc.org/wp-content/uploads/2022/07/8.jpeg"
@@ -92,11 +92,17 @@ export function Membership() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              Membership Intro
+              Benefits
             </h2>
             <div className="font-open-sans text-base md:text-lg leading-relaxed">
               <p className="mb-4 text-black">
-                Membership Intro TextMembership Membership Intro TextMembership Membership Intro TextMembership
+                Membership in the Indian Chamber of Commerce in Spain gives
+                companies direct access to the leading platform for business relations between India and
+                Spain. Members benefit from the Chamber's institutional standing and its close
+                collaboration with the Embassy of India in Spain, public administrations, and business
+                organizations on both sides, gaining a privileged channel to identify commercial
+                opportunities, connect with an established community of Spanish and Indian companies,
+                and stay informed on matters relevant to bilateral trade.
               </p>
             </div>
           </div>

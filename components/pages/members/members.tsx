@@ -59,7 +59,7 @@ export function MembersPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
+      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div
           key={'index'}
           className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}

@@ -88,7 +88,7 @@ export function MembersListPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden -mt-32">
+      <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <Image
             src="https://www.amchamspain.com/data/webp/team1x166-89dd9735d73c65b4c9778816d9036fc8.webp"

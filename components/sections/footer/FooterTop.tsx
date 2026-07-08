@@ -26,11 +26,11 @@ export function FooterTop() {
               {t('footer.follow')}
             </h4>
             <div className="flex gap-3">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" 
+              <a href="https://www.instagram.com/indiacc.es?igsh=MTdqNTE4OTZ3NDhmeg==" target="_blank" rel="noopener noreferrer" 
                 className="w-10 h-10 border border-white-500 flex items-center justify-center text-sm hover:bg-naranja-icc hover:border-naranja-icc transition-colors rounded">
                 ◻
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.linkedin.com/company/indiacces/" target="_blank" rel="noopener noreferrer"
                 className="w-10 h-10 border border-white-500 flex items-center justify-center text-sm hover:bg-naranja-icc hover:border-naranja-icc transition-colors rounded">
                 in
               </a>

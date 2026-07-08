@@ -86,7 +86,7 @@ export function FooterBottom() {
             <div className="flex items-center gap-4 mb-8">
               {/* LinkedIn */}
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com/company/indiacces/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-naranja-icc transition-colors"
@@ -98,7 +98,7 @@ export function FooterBottom() {
               </a>
               {/* Instagram */}
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/indiacc.es?igsh=MTdqNTE4OTZ3NDhmeg=="
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white hover:text-naranja-icc transition-colors"
