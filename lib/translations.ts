@@ -16,7 +16,7 @@ export const translations = {
       join: 'Join Us',
     },
     logo: {
-      name: 'ICC in Spain',
+      name: 'ICC Spain',
       sub: 'Indian Chamber of Commerce in Spain',
     },
     about: {
@@ -83,7 +83,7 @@ export const translations = {
       join: 'Únete',
     },
     logo: {
-      name: 'ICC in Spain',
+      name: 'ICC Spain',
       sub: 'Cámara de Comercio de la India en España',
     },
     about: {

@@ -14,6 +14,8 @@ export function ContactPage() {
     message: '',
   })
   const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(false)
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target
@@ -23,16 +25,38 @@ export function ContactPage() {
     }))
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setLoading(true)
+    setError(false)
     
     console.log('Form submitted:', formData)
     setSubmitted(true)
     
-    // setTimeout(() => {
-    //   setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
-    //   setSubmitted(false)
-    // }, 3000)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await res.json()
+
+      if (data.success) {
+        setSubmitted(true)
+        // reload after 3seconds
+        setTimeout(() => {
+          setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+          setSubmitted(false)
+        }, 3000)
+      } else {
+        setError(true)
+      }
+    } catch {
+      setError(true)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -131,14 +155,15 @@ export function ContactPage() {
               </h2>
 
               {submitted ? (
-                <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded text-center">
-                  <p className="font-montserrat font-bold">
+              /* Success message */
+                <div className="bg-green-100 border border-green-400 text-green-700 px-6 py-5 rounded text-center">
+                  <p className="font-montserrat font-bold text-lg">
                     {language === 'es' ? '¡Mensaje enviado exitosamente!' : 'Message sent successfully!'}
                   </p>
                   <p className="font-open-sans text-sm mt-2">
                     {language === 'es'
-                      ? 'Nos pondremos en contacto pronto.'
-                      : 'We\'ll get back to you soon.'}
+                      ? 'Hemos enviado una confirmación a tu correo. Nos pondremos en contacto pronto.'
+                      : "We've sent a confirmation to your email. We'll get back to you soon."}
                   </p>
                 </div>
               ) : (
@@ -240,12 +265,29 @@ export function ContactPage() {
                     />
                   </div>
 
+                   {/* Error message */}
+                  {error && (
+                    <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-center">
+                      <p className="font-montserrat font-bold text-sm">
+                        {language === 'es' ? 'Error al enviar el mensaje' : 'Failed to send message'}
+                      </p>
+                      <p className="font-open-sans text-xs mt-1">
+                        {language === 'es'
+                          ? 'Por favor, inténtalo de nuevo o escríbenos directamente.'
+                          : 'Please try again or email us directly.'}
+                      </p>
+                    </div>
+                  )}
+
                   {/* Submit Button */}
                   <button
                     type="submit"
+                    disabled={loading}
                     className="w-full px-8 py-3 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg"
                   >
-                    {language === 'es' ? 'Enviar Mensaje' : 'Send Message'}
+                    {loading
+                    ? (language === 'es' ? 'Enviando...' : 'Sending...')
+                    : (language === 'es' ? 'Enviar Mensaje' : 'Send Message')}
                   </button>
                 </form>
               )}

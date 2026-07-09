@@ -16,6 +16,9 @@ export function MembersPage() {
   const { t, language } = useLanguage()
   const isEs = language === 'es'
   const [membershipDocs, setMembershipDocs] = useState<DownloadDoc[]>([])
+  const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(false)
 
   const [formData, setFormData] = useState({
     membershipType: '',
@@ -51,7 +54,7 @@ export function MembersPage() {
     const doc = membershipDocs.find((d) => d.title.toUpperCase().includes(langKey))
 
     if (doc?.file.asset.url) {
-      // Sanity CDN: ?dl= 붙이면 강제 다운로드 + 파일명 지정
+
       const filename = isEs ? 'membership_form_es.pdf' : 'membership_form_en.pdf'
       return `${doc.file.asset.url}?dl=${filename}`
     }
@@ -59,11 +62,36 @@ export function MembersPage() {
     return isEs ? '/membership_form_es.pdf' : '/membership_form_en.pdf'
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log('Member registration:', formData)
-    // TODO: 여기에 이메일 발송 API 호출 등 추가 가능
-    // await fetch('/api/member', { method: 'POST', body: JSON.stringify(formData) })
+    setLoading(true)
+    setError(false)
+
+    try {
+      const res = await fetch('/api/member', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      })
+
+      const data = await res.json()
+
+      if (data.success) {
+        setSubmitted(true)
+        const link = document.createElement('a')
+        link.href = getFormUrl()
+        link.download = isEs ? 'membership_form_es.pdf' : 'membership_form_en.pdf'
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+      } else {
+        setError(true)
+      }
+    } catch {
+      setError(true)
+    } finally {
+      setLoading(false)
+    }
   }
 
   useEffect(() => {
@@ -113,132 +141,161 @@ export function MembersPage() {
             {isEs ? 'Registro de Miembro' : 'Member Registration'}
           </h2>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Type of membership */}
-            <div>
-              <label className="block font-montserrat font-bold text-azul-marino mb-2">
-                {isEs ? 'Tipo de membresía' : 'Type of membership'} <span className="text-naranja-icc">*</span>
-              </label>
-              <select
-                name="membershipType"
-                value={formData.membershipType}
-                onChange={handleChange}
-                required
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors"
-              >
-                <option value="">{isEs ? 'Selecciona una opción' : 'Select an option'}</option>
-                <option value="above-50m">
-                  {isEs
-                    ? 'Empresas con facturación superior a 50 millones € — Cuota 1.200 €'
-                    : 'Companies with turnover above €50 million — Fee €1,200'}
-                </option>
-                <option value="below-50m">
-                  {isEs
-                    ? 'Empresas con facturación inferior a 50 millones € — Cuota 900 €'
-                    : 'Companies with turnover below €50 million — Fee €900'}
-                </option>
-                <option value="individual">
-                  {isEs
-                    ? 'Particulares e instituciones — Cuota 600 €'
-                    : 'Individuals and institutions — Fee €600'}
-                </option>
-              </select>
-            </div>
-
-            {/* Grid fields */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Field label={isEs ? 'Empresa' : 'Company'} name="company" value={formData.company} onChange={handleChange} required />
-              <Field label={isEs ? 'Nombre y apellidos' : 'Name and surname'} name="name" value={formData.name} onChange={handleChange} required />
-              <Field label={isEs ? 'Cargo' : 'Role'} name="role" value={formData.role} onChange={handleChange} required />
-              <Field label={isEs ? 'Teléfono de contacto' : 'Telephone contact'} name="phone" value={formData.phone} onChange={handleChange} required />
-              <Field label={isEs ? 'Correo electrónico' : 'Email'} name="email" type="email" value={formData.email} onChange={handleChange} required />
-              <Field label={isEs ? 'Ciudad' : 'City'} name="city" value={formData.city} onChange={handleChange} required />
-              <Field label={isEs ? 'Código postal' : 'Zip Code'} name="zip" value={formData.zip} onChange={handleChange} required />
-              <Field label={isEs ? 'Teléfono de la empresa' : 'Company Phone Number'} name="companyPhone" value={formData.companyPhone} onChange={handleChange} />
-            </div>
-
-            {/* Full width: Address */}
-            <Field label={isEs ? 'Dirección' : 'Address'} name="address" value={formData.address} onChange={handleChange} required />
-
-            {/* Website */}
-            <Field label={isEs ? 'Sitio web' : 'Website'} name="website" type="url" value={formData.website} onChange={handleChange} />
-
-            {/* Company description */}
-            <div>
-              <label className="block font-montserrat font-bold text-azul-marino mb-2">
-                {isEs ? 'Descripción de la empresa' : 'Company description'} <span className="text-naranja-icc">*</span>
-              </label>
-              <textarea
-                name="description"
-                value={formData.description}
-                onChange={handleChange}
-                rows={4}
-                required
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
-              />
-            </div>
-
-            {/* Sector */}
-            <Field label={isEs ? 'Sector' : 'Sector'} name="sector" value={formData.sector} onChange={handleChange} required />
-
-            {/* How did you find out */}
-            <div>
-              <label className="block font-montserrat font-bold text-azul-marino mb-2">
-                {isEs ? '¿Cómo conociste la Cámara?' : 'How did you find out about the Chamber?'}
-              </label>
-              <textarea
-                name="howFound"
-                value={formData.howFound}
-                onChange={handleChange}
-                rows={2}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
-              />
-            </div>
-
-            {/* Interests */}
-            <div>
-              <label className="block font-montserrat font-bold text-azul-marino mb-2">
+          {submitted ? (
+            /* ✅ 성공 메시지 */
+            <div className="bg-green-100 border border-green-400 text-green-700 px-6 py-8 rounded text-center">
+              <p className="font-montserrat font-bold text-lg">
+                {isEs ? '¡Registro enviado exitosamente!' : 'Registration sent successfully!'}
+              </p>
+              <p className="font-open-sans text-sm mt-2">
                 {isEs
-                  ? '¿Qué actividad y/o servicio te interesa más?'
-                  : 'Which activity and/or service interests you the most?'}
-              </label>
-              <textarea
-                name="interests"
-                value={formData.interests}
-                onChange={handleChange}
-                rows={2}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
-              />
+                  ? 'Hemos recibido tu solicitud y el Acuerdo de Membresía se está descargando. Nos pondremos en contacto pronto.'
+                  : "We've received your application and the Membership Agreement is downloading. We'll contact you soon."}
+              </p>
             </div>
+          ) : (
+              <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Type of membership */}
+              <div>
+                <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                  {isEs ? 'Tipo de membresía' : 'Type of membership'} <span className="text-naranja-icc">*</span>
+                </label>
+                <select
+                  name="membershipType"
+                  value={formData.membershipType}
+                  onChange={handleChange}
+                  required
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors"
+                >
+                  <option value="">{isEs ? 'Selecciona una opción' : 'Select an option'}</option>
+                  <option value="above-50m">
+                    {isEs
+                      ? 'Empresas con facturación superior a 50 millones € — Cuota 1.200 €'
+                      : 'Companies with turnover above €50 million — Fee €1,200'}
+                  </option>
+                  <option value="below-50m">
+                    {isEs
+                      ? 'Empresas con facturación inferior a 50 millones € — Cuota 900 €'
+                      : 'Companies with turnover below €50 million — Fee €900'}
+                  </option>
+                  <option value="individual">
+                    {isEs
+                      ? 'Particulares e instituciones — Cuota 600 €'
+                      : 'Individuals and institutions — Fee €600'}
+                  </option>
+                </select>
+              </div>
 
-            {/* Bylaws checkbox */}
-            <div className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                id="acceptBylaws"
-                name="acceptBylaws"
-                checked={formData.acceptBylaws}
-                onChange={handleChange}
-                required
-                className="mt-1 flex-shrink-0"
-              />
-              <label htmlFor="acceptBylaws" className="font-open-sans text-sm text-gray-600 leading-relaxed">
-                {isEs
-                  ? 'He leído y acepto los Estatutos de la Cámara y entiendo que la membresía se renueva automáticamente al final de cada año natural. Si deseo darme de baja, lo notificaré por escrito a la atención del Director General antes de finales de diciembre de cualquier año, o seré responsable de la cuota del año siguiente.'
-                  : "I have read and accept the Chamber of Association's Bylaws and understand that membership is automatically renewed at the end of each calendar year. If I wish to resign, I will notify the Chamber in writing, in the care of the General Director, before the end of December of any given year, or I will be responsible for the subscription for the following year."}
-              </label>
-            </div>
+              {/* Grid fields */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Field label={isEs ? 'Empresa' : 'Company'} name="company" value={formData.company} onChange={handleChange} required />
+                <Field label={isEs ? 'Nombre y apellidos' : 'Name and surname'} name="name" value={formData.name} onChange={handleChange} required />
+                <Field label={isEs ? 'Cargo' : 'Role'} name="role" value={formData.role} onChange={handleChange} required />
+                <Field label={isEs ? 'Teléfono de contacto' : 'Telephone contact'} name="phone" value={formData.phone} onChange={handleChange} required />
+                <Field label={isEs ? 'Correo electrónico' : 'Email'} name="email" type="email" value={formData.email} onChange={handleChange} required />
+                <Field label={isEs ? 'Ciudad' : 'City'} name="city" value={formData.city} onChange={handleChange} required />
+                <Field label={isEs ? 'Código postal' : 'Zip Code'} name="zip" value={formData.zip} onChange={handleChange} required />
+                <Field label={isEs ? 'Teléfono de la empresa' : 'Company Phone Number'} name="companyPhone" value={formData.companyPhone} onChange={handleChange} />
+              </div>
 
-            {/* Submit */}
-            <div className="text-center pt-4">
-              <button
-                type="submit"
-                className="px-12 py-3 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg"
-              >
-                {isEs ? 'Registrar Miembro' : 'Register Member'}
-              </button>
-            </div>
-          </form>
+              {/* Full width: Address */}
+              <Field label={isEs ? 'Dirección' : 'Address'} name="address" value={formData.address} onChange={handleChange} required />
+
+              {/* Website */}
+              <Field label={isEs ? 'Sitio web' : 'Website'} name="website" type="url" value={formData.website} onChange={handleChange} />
+
+              {/* Company description */}
+              <div>
+                <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                  {isEs ? 'Descripción de la empresa' : 'Company description'} <span className="text-naranja-icc">*</span>
+                </label>
+                <textarea
+                  name="description"
+                  value={formData.description}
+                  onChange={handleChange}
+                  rows={4}
+                  required
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
+                />
+              </div>
+
+              {/* Sector */}
+              <Field label={isEs ? 'Sector' : 'Sector'} name="sector" value={formData.sector} onChange={handleChange} required />
+
+              {/* How did you find out */}
+              <div>
+                <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                  {isEs ? '¿Cómo conociste la Cámara?' : 'How did you find out about the Chamber?'}
+                </label>
+                <textarea
+                  name="howFound"
+                  value={formData.howFound}
+                  onChange={handleChange}
+                  rows={2}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
+                />
+              </div>
+
+              {/* Interests */}
+              <div>
+                <label className="block font-montserrat font-bold text-azul-marino mb-2">
+                  {isEs
+                    ? '¿Qué actividad y/o servicio te interesa más?'
+                    : 'Which activity and/or service interests you the most?'}
+                </label>
+                <textarea
+                  name="interests"
+                  value={formData.interests}
+                  onChange={handleChange}
+                  rows={2}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded focus:outline-none focus:border-naranja-icc transition-colors resize-none"
+                />
+              </div>
+
+              {/* Bylaws checkbox */}
+              <div className="flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="acceptBylaws"
+                  name="acceptBylaws"
+                  checked={formData.acceptBylaws}
+                  onChange={handleChange}
+                  required
+                  className="mt-1 flex-shrink-0"
+                />
+                <label htmlFor="acceptBylaws" className="font-open-sans text-sm text-gray-600 leading-relaxed">
+                  {isEs
+                    ? 'He leído y acepto los Estatutos de la Cámara y entiendo que la membresía se renueva automáticamente al final de cada año natural. Si deseo darme de baja, lo notificaré por escrito a la atención del Director General antes de finales de diciembre de cualquier año, o seré responsable de la cuota del año siguiente.'
+                    : "I have read and accept the Chamber of Association's Bylaws and understand that membership is automatically renewed at the end of each calendar year. If I wish to resign, I will notify the Chamber in writing, in the care of the General Director, before the end of December of any given year, or I will be responsible for the subscription for the following year."}
+                </label>
+              </div>
+
+              {/* Error message */}
+              {error && (
+                <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded text-center">
+                  <p className="font-montserrat font-bold text-sm">
+                    {isEs ? 'Error al enviar el registro' : 'Failed to send registration'}
+                  </p>
+                  <p className="font-open-sans text-xs mt-1">
+                    {isEs ? 'Por favor, inténtalo de nuevo.' : 'Please try again.'}
+                  </p>
+                </div>
+              )}
+
+              {/* Submit */}
+              <div className="text-center pt-4">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="px-12 py-3 bg-naranja-icc text-white font-montserrat font-bold rounded hover:bg-opacity-90 transition-all text-lg"
+                >
+                  {loading
+                    ? (isEs ? 'Enviando...' : 'Sending...')
+                    : (isEs ? 'Registrar Miembro' : 'Register Member')}
+                </button>
+              </div>
+            </form>
+          )}
         </div>
       </section>
     </div>
