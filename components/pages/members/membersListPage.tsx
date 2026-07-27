@@ -54,14 +54,14 @@ export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
       {/* Hero Section */}
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
+          <div className="absolute inset-0 bg-black bg-opacity-40" />
           <Image
-            src="https://www.amchamspain.com/data/webp/team1x166-89dd9735d73c65b4c9778816d9036fc8.webp"
+            src="/membersbanner_bg.jpeg"
             alt="membersHero"
             fill
             className="object-cover"
             priority={true}
           />
-          <div className="absolute inset-0 bg-black bg-opacity-40" />
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">

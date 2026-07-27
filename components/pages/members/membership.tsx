@@ -57,15 +57,15 @@ export function Membership() {
       {/* Hero Section */}
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-black bg-opacity-50" />
           <Image
-            src="https://indospanishcc.org/wp-content/uploads/2022/07/8.jpeg"
+            src="/membersbanner_bg.jpeg"
             alt="membershipHero"
             fill
             className="object-cover"
             priority={true}
           />
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-black bg-opacity-50" />
         </div>
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">

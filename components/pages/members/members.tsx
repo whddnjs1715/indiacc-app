@@ -109,7 +109,7 @@ export function MembersPage() {
           className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
         >
           <Image
-            src={'https://www.amchamspain.com/data/webp/t5frj-wee6o670-555f68b2ac20d469f812b9dec9407d8e.webp'}
+            src="/membersbanner_bg.jpeg"
             alt="aboutSectionImg"
             fill
             className="object-cover"
@@ -142,7 +142,7 @@ export function MembersPage() {
           </h2>
 
           {submitted ? (
-            /* ✅ 성공 메시지 */
+            /* 성공 메시지 */
             <div className="bg-green-100 border border-green-400 text-green-700 px-6 py-8 rounded text-center">
               <p className="font-montserrat font-bold text-lg">
                 {isEs ? '¡Registro enviado exitosamente!' : 'Registration sent successfully!'}

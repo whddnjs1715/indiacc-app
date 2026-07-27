@@ -28,7 +28,7 @@ export function EventsPage({ events }: { events: EventItem[] }) {
             className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
         >
             <Image
-                src={'https://www.amchamspain.com/data/webp/4721-0086r-ret2467-42c5dc0112109daa8df34e8193c3a29d.webp'}
+                src="/eventsbanner_bg.jpg"
                 alt='aboutSectionImg'
                 fill
                 className="object-cover"

@@ -87,7 +87,7 @@ export function NewsPage() {
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <Image
-            src="https://www.amchamspain.com/data/webp/advocacy-ret2923-b694dd717820137c2b068053b8e450f3.webp"
+            src="/newsbanner_bg.jpg"
             alt="newsHero"
             fill
             className="object-cover"
