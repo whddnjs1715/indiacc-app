@@ -116,6 +116,21 @@ export async function getBoardMembers() {
   }`)
 }
 
+export async function getHonoraryCommissioners() {
+  return await client.fetch(`*[_type == "honoraryCommissioner"] | order(order asc) {
+    _id,
+    name,
+    position,
+    positionEs,
+    company,
+    companyPosition,
+    bio,
+    bioEs,
+    email,
+    "imageUrl": image.asset->url
+  }`)
+}
+
 export async function getMemberCompanies() {
   return await client.fetch(`*[_type == "memberCompany"] | order(name asc) {
     _id,
@@ -133,6 +148,21 @@ export async function getMainPageLogos() {
     name,
     url,
     "logoUrl": logo.asset->url
+  }`)
+}
+
+export async function getAllNews() {
+  return await client.fetch(`*[_type == "news"] | order(date desc) {
+    _id,
+    title,
+    titleEs,
+    category,
+    categoryEs,
+    date,
+    description,
+    descriptionEs,
+    "imageUrl": image.asset->url,
+    externalUrl
   }`)
 }
 

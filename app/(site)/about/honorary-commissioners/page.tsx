@@ -1,8 +1,8 @@
 import { HonoraryCommissionersPage } from '@/components/pages/about/honorcommission'
-import { getBoardMembers } from '@/lib/sanity'
+import { getHonoraryCommissioners } from '@/lib/sanity'
 
 export default async function HonoraryCommissioners() {
-  const members = await getBoardMembers()
+  const members = await getHonoraryCommissioners()
 
   return <HonoraryCommissionersPage members={members}/>
 }

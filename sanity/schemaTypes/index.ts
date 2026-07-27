@@ -5,6 +5,8 @@ import { documentType } from './documentType'
 import { eventType } from './eventType'
 import { boardMemberType } from './boardMemberType'
 import { memberCompanyType } from './memberCompanyType'
+import { honoraryCommissionerType } from './honoraryCommissionerType'
+import { newsType } from './newsType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
   heroType,
@@ -12,4 +14,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   eventType,
   boardMemberType,
   memberCompanyType,
+  honoraryCommissionerType,
+  newsType,
 ]

@@ -3,83 +3,28 @@
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 
-export function NewsPage() {
-  const { language } = useLanguage()
+interface NewsArticle {
+  _id: string
+  title: string
+  titleEs?: string
+  category?: string
+  categoryEs?: string
+  date: string
+  description?: string
+  descriptionEs?: string
+  imageUrl?: string
+  externalUrl?: string
+}
 
-  const newsArticles = [
-    {
-      id: 1,
-      titleEn: 'New Trade Agreement Signed',
-      titleEs: 'Se Firma Nuevo Acuerdo Comercial',
-      descriptionEn: 'India and Spain announce a historic trade agreement to boost bilateral commerce and investment opportunities.',
-      descriptionEs: 'India y España anuncian un histórico acuerdo comercial para impulsar el comercio bilateral y las oportunidades de inversión.',
-      dateEn: 'June 10, 2024',
-      dateEs: '10 de junio de 2024',
-      image: 'https://via.placeholder.com/400x300?text=News1',
-      category: 'Trade',
-      categoryEs: 'Comercio',
-    },
-    {
-      id: 2,
-      titleEn: 'Chamber Hosts Tech Summit',
-      titleEs: 'La Cámara Organiza Cumbre Tecnológica',
-      descriptionEn: 'Leading tech companies from both countries gather to discuss innovation and digital transformation.',
-      descriptionEs: 'Las principales empresas tecnológicas de ambos países se reúnen para discutir innovación y transformación digital.',
-      dateEn: 'June 5, 2024',
-      dateEs: '5 de junio de 2024',
-      image: 'https://via.placeholder.com/400x300?text=News2',
-      category: 'Technology',
-      categoryEs: 'Tecnología',
-    },
-    {
-      id: 3,
-      titleEn: 'Cultural Exchange Program Launched',
-      titleEs: 'Se Lanza Programa de Intercambio Cultural',
-      descriptionEn: 'New initiative to promote cultural understanding and artistic collaboration between India and Spain.',
-      descriptionEs: 'Nueva iniciativa para promover la comprensión cultural y la colaboración artística entre India y España.',
-      dateEn: 'May 28, 2024',
-      dateEs: '28 de mayo de 2024',
-      image: 'https://via.placeholder.com/400x300?text=News3',
-      category: 'Culture',
-      categoryEs: 'Cultura',
-    },
-    {
-      id: 4,
-      titleEn: 'Business Networking Event Success',
-      titleEs: 'Éxito del Evento de Networking Empresarial',
-      descriptionEn: 'Over 200 business professionals attended our networking event, fostering new partnerships.',
-      descriptionEs: 'Más de 200 profesionales empresariales asistieron a nuestro evento de networking, fomentando nuevas asociaciones.',
-      dateEn: 'May 20, 2024',
-      dateEs: '20 de mayo de 2024',
-      image: 'https://via.placeholder.com/400x300?text=News4',
-      category: 'Events',
-      categoryEs: 'Eventos',
-    },
-    {
-      id: 5,
-      titleEn: 'Investment Opportunities in IT Sector',
-      titleEs: 'Oportunidades de Inversión en el Sector TI',
-      descriptionEn: 'Exploring lucrative investment opportunities in India\'s booming IT and software industry.',
-      descriptionEs: 'Explorando oportunidades de inversión lucrativas en la floreciente industria de TI y software de India.',
-      dateEn: 'May 15, 2024',
-      dateEs: '15 de mayo de 2024',
-      image: 'https://via.placeholder.com/400x300?text=News5',
-      category: 'Investment',
-      categoryEs: 'Inversión',
-    },
-    {
-      id: 6,
-      titleEn: 'Member Spotlight: Success Stories',
-      titleEs: 'Enfoque en Miembros: Historias de Éxito',
-      descriptionEn: 'Celebrating our members\' achievements and their contributions to Indo-Spanish relations.',
-      descriptionEs: 'Celebrando los logros de nuestros miembros y sus contribuciones a las relaciones Indo-Españolas.',
-      dateEn: 'May 10, 2024',
-      dateEs: '10 de mayo de 2024',
-      image: 'https://via.placeholder.com/400x300?text=News6',
-      category: 'Members',
-      categoryEs: 'Miembros',
-    },
-  ]
+export function NewsPage({ articles }: { articles: NewsArticle[] }) {
+  const { language } = useLanguage()
+  const isEs = language === 'es'
+  const formatDate = (iso: string): string =>
+  new Date(iso).toLocaleDateString(isEs ? 'es-ES' : 'en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
 
   return (
     <div>
@@ -97,10 +42,10 @@ export function NewsPage() {
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {language === 'es' ? 'Noticias' : 'News'}
+            {isEs ? 'Noticias' : 'News'}
           </h1>
           <p className="font-open-sans text-lg md:text-xl text-gray-200 max-w-2xl">
-            {language === 'es'
+            {isEs
               ? 'Manténgase actualizado con las últimas noticias e información'
               : 'Stay updated with the latest news and information'}
           </p>
@@ -111,50 +56,78 @@ export function NewsPage() {
       <section className="py-16 md:py-24 bg-gris-neutro">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <h2 className="font-montserrat font-bold text-4xl text-azul-marino mb-12 text-center">
-            {language === 'es' ? 'Últimas Noticias' : 'Latest News'}
+            {isEs ? 'Últimas Noticias' : 'Latest News'}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {newsArticles.slice(1).map((article) => (
-              <div
-                key={article.id}
-                className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow cursor-pointer"
-              >
-                {/* Image */}
-                <div className="relative w-full h-48">
-                  {/* <Image
-                    src={article.image}
-                    alt={language === 'es' ? article.titleEs : article.titleEn}
-                    fill
-                    className="object-cover hover:scale-105 transition-transform"
-                  /> */}
-                </div>
+{articles.length === 0 ? (
+            <p className="font-open-sans text-gray-500 text-center">
+              {isEs ? 'Pronto publicaremos noticias.' : 'News will be published soon.'}
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {articles.map((article) => {
+                const title = isEs && article.titleEs ? article.titleEs : article.title
+                const category = isEs && article.categoryEs ? article.categoryEs : article.category
 
-                {/* Content */}
-                <div className="p-6">
-                  {/* Category */}
-                  <p className="text-naranja-icc font-montserrat font-bold text-xs mb-2 uppercase">
-                    {language === 'es' ? article.categoryEs : article.category}
-                  </p>
+                const CardInner = (
+                  <>
+                    {/* Image */}
+                    <div className="relative w-full h-48 bg-gris-neutro">
+                      {article.imageUrl && (
+                        <Image
+                          src={article.imageUrl}
+                          alt={title}
+                          fill
+                          className="object-cover group-hover:scale-105 transition-transform"
+                        />
+                      )}
+                    </div>
 
-                  {/* Title */}
-                  <h3 className="font-montserrat font-bold text-xl text-azul-marino mb-3">
-                    {language === 'es' ? article.titleEs : article.titleEn}
-                  </h3>
+                    {/* Content */}
+                    <div className="p-6">
+                      {category && (
+                        <p className="text-naranja-icc font-montserrat font-bold text-xs mb-2 uppercase">
+                          {category}
+                        </p>
+                      )}
 
-                  {/* Date */}
-                  <div className="flex items-center justify-between pt-4 border-t border-gray-200">
-                    <p className="text-gray-500 text-xs">
-                      {language === 'es' ? article.dateEs : article.dateEn}
-                    </p>
-                    <button className="text-naranja-icc font-montserrat font-bold hover:text-verde-icc transition-colors">
-                      {language === 'es' ? 'Leer Más' : 'Read More'} →
-                    </button>
+                      <h3 className="font-montserrat font-bold text-xl text-azul-marino mb-3 group-hover:text-naranja-icc transition-colors">
+                        {title}
+                      </h3>
+
+                      <div className="flex items-center justify-between pt-4 border-t border-gray-200">
+                        <p className="text-gray-500 text-xs">{formatDate(article.date)}</p>
+                        {article.externalUrl && (
+                          <span className="text-naranja-icc font-montserrat font-bold text-sm group-hover:translate-x-1 transition-transform inline-block">
+                            {isEs ? 'Leer Más' : 'Read More'} →
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </>
+                )
+
+                return article.externalUrl ? (
+                  <a
+                    key={article._id}
+                    href={article.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow block"
+                  >
+                    {CardInner}
+                  </a>
+                ) : (
+                  <div
+                    key={article._id}
+                    className="group bg-white rounded-lg shadow-md overflow-hidden"
+                  >
+                    {CardInner}
                   </div>
-                </div>
-              </div>
-            ))}
-          </div>
+                )
+              })}
+            </div>
+          )}
         </div>
       </section>
     </div>

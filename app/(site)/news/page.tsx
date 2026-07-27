@@ -1,5 +1,7 @@
 import { NewsPage } from '@/components/pages/news/news'
+import { getAllNews } from '@/lib/sanity'
 
-export default function News() {
-  return <NewsPage />
+export default async function News() {
+  const articles = await getAllNews()
+  return <NewsPage articles={articles} />
 }
