@@ -306,7 +306,7 @@ export function ContactPage() {
           
           <div className="w-full h-96 rounded-lg overflow-hidden shadow-lg">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.3883149880153!2d-3.677010425558124!3d40.46667355260062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42293afa947e43%3A0x49d2a181f4aa4faf!2sAv.%20de%20P%C3%ADo%20XII%2C%2030%2C%20Chamart%C3%ADn%2C%2028016%20Madrid!5e0!3m2!1sko!2ses!4v1782724508571!5m2!1sko!2ses" 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.3883149880153!2d-3.677010425558124!3d40.46667355260062!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42293afa947e43%3A0x49d2a181f4aa4faf!2sAv.%20de%20P%C3%ADo%20XII%2C%2030%2C%20Chamart%C3%ADn%2C%2028016%20Madrid!5e0!3m2!1sen!2ses!4v1782724508571!5m2!1sen!2ses" 
               width="100%"
               height="100%"
               style={{ border: 0 }}
