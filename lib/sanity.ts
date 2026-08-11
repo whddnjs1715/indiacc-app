@@ -166,14 +166,19 @@ export async function getAllNews() {
   }`)
 }
 
-export async function getEvents() {
-  return await client.fetch(`*[_type == "event"]`)
+export async function getSpainIndiaDotImg() {
+  return await client.fetch(`*[_type == "spainIndiaDotImg"] {
+    title,
+    "imageUrl": image.asset->url
+  }`)
 }
 
-export async function getAbout() {
-  return await client.fetch(`*[_type == "about"][0]`)
-}
-
-export async function getMembers() {
-  return await client.fetch(`*[_type == "member"]`)
+export async function getAboutSection() {
+  return await client.fetch(`*[_type == "aboutSection"][0] {
+    title,
+    titleEs,
+    paragraphs[]{ text, textEs },
+    "backgroundImageUrl": backgroundImage.asset->url,
+    videoUrl
+  }`)
 }

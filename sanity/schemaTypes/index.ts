@@ -7,13 +7,17 @@ import { boardMemberType } from './boardMemberType'
 import { memberCompanyType } from './memberCompanyType'
 import { honoraryCommissionerType } from './honoraryCommissionerType'
 import { newsType } from './newsType'
+import { spainIndiaDotImgType } from './spainIndiaDotImgType'
+import { aboutSectionType } from './aboutSectionType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
-  heroType,
+  boardMemberType,
   documentType,
   eventType,
-  boardMemberType,
-  memberCompanyType,
+  heroType,
   honoraryCommissionerType,
+  memberCompanyType,
   newsType,
+  spainIndiaDotImgType,
+  aboutSectionType,
 ]

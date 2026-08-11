@@ -2,12 +2,20 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { getSpainIndiaDotImg } from '@/lib/sanity'
 
 export function AboutPage() {
   const { t } = useLanguage()
+  const [bgImage, setBgImage] = useState<string | null>(null)
 
-  const [isExpanded, setIsExpanded] = useState(false)
+  useEffect(() => {
+    getSpainIndiaDotImg().then((docs) => {
+      if (docs.length > 0) {
+        setBgImage(docs[0].imageUrl)
+      }
+    })
+  }, [])
 
   return (
     <div>
@@ -41,7 +49,7 @@ export function AboutPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: 'url(/spainindiadotbackground.jpeg)',
+            backgroundImage: `url(${bgImage ?? ''})`,
             backgroundAttachment: 'fixed',
           }}
         >

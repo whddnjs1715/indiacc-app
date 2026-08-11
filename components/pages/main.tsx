@@ -23,7 +23,7 @@ interface MemberLogo {
   logoUrl?: string
 }
 
-export function MainPage({ events, memberLogos }: { events: EventItem[], memberLogos: MemberLogo[] }) {
+export function MainPage({ events, memberLogos }: { events: EventItem[], memberLogos: MemberLogo[]}) {
     // Hero Section, Three Pillars, About, Stats, Events, Committees, Members, Newsletter 등
   return (
     <div>

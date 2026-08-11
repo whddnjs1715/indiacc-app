@@ -1,12 +1,50 @@
 'use client'
 
 import { useLanguage } from '@/context/LanguageContext'
-import { useState } from 'react'
-import Image from 'next/image'
+import { useEffect, useState } from 'react'
+import { getSpainIndiaDotImg } from '@/lib/sanity'
+import { getAboutSection } from '@/lib/sanity'
+
+interface Paragraph {
+  text?: string
+  textEs?: string
+}
+
+interface AboutData {
+  title: string
+  titleEs?: string
+  paragraphs?: Paragraph[]
+  backgroundImageUrl?: string
+  videoUrl?: string
+}
 
 export function AboutSection() {
   const { t } = useLanguage()
+  const { language } = useLanguage()
   const [isExpanded, setIsExpanded] = useState(false)
+  const isEs = language === 'es'
+  const [bgImage, setBgImage] = useState<string | null>(null)
+  const [data, setData] = useState<AboutData | null>(null)
+
+  useEffect(() => {
+    getSpainIndiaDotImg().then((docs) => {
+      if (docs.length > 0) {
+        setBgImage(docs[0].imageUrl)
+      }
+    })
+    getAboutSection().then((info) => {
+      console.log('info', info)
+      setData(info)
+    }).catch(console.error)
+  }, [])
+
+  if (!data) return null
+
+  const title = isEs && data.titleEs ? data.titleEs : data.title
+  const paragraphs = data.paragraphs ?? []
+  const visibleParagraphs = isExpanded ? paragraphs : paragraphs.slice(0, 2)
+  const hasMore = paragraphs.length > 2
+  const hasVideo = Boolean(data.videoUrl)
 
   return (
     <section className="relative py-16 md:py-24 overflow-hidden">
@@ -14,7 +52,7 @@ export function AboutSection() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: 'url(/spainindiadotbackground.jpeg)',
+          backgroundImage: `url(${bgImage ?? ''})`,
           backgroundAttachment: 'fixed',
         }}
       >
@@ -29,62 +67,49 @@ export function AboutSection() {
           {/* Left - Text Content */}
           <div className="text-white">
             <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              {t('logo.sub')}
+              {title}
             </h2>
 
             {/* Description with See More */}
-            <div className={`font-open-sans text-base md:text-lg leading-relaxed overflow-hidden transition-all ${
-              isExpanded ? 'max-h-full' : 'max-h-48'
-            }`}>
-              <p className="mb-4 text-black">
-                IndSpain Chamber's main aim is to work to improve the competitiveness, productivity and internationalization of the Spanish and Indian economies.
-              </p>
-              <p className="mb-4 text-black">
-                The Chamber carries out a crucial role in company networking between both countries. The wide range of events that the Chamber periodically organizes allows its partners to share information, grow more connected with other companies, and have access to high-ranking representatives of both local and national governments.
-              </p>
-              {isExpanded && (
-                <>
-                  <p className="mb-4 text-black">
-                    We are committed to fostering strong business relationships and creating opportunities for growth and collaboration between India and Spain.
+            {/* Paragraphs */}
+            <div className="font-open-sans text-base md:text-lg leading-relaxed">
+              {visibleParagraphs.map((para, index) => {
+                const text = isEs && para.textEs ? para.textEs : para.text
+                return (
+                  <p key={index} className="mb-4 text-black">
+                    {text}
                   </p>
-                  <p className="mb-4 text-black">
-                    Our mission is to be the bridge that connects businesses, entrepreneurs, and organizations in both countries, facilitating trade, investment, and cultural exchange.
-                  </p>
-                </>
-              )}
+                )
+              })}
             </div>
 
             {/* See More Button */}
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="mt-6 inline-flex items-center gap-2 text-naranja-icc hover:text-white transition-colors font-montserrat font-bold text-sm uppercase tracking-widest"
-            >
-              {isExpanded ? 'Ver menos' : 'Ver más'}
-              <span className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`}>
-                ▼
-              </span>
-            </button>
+            {hasMore && (
+              <button
+                onClick={() => setIsExpanded(!isExpanded)}
+                className="mt-6 inline-flex items-center gap-2 text-naranja-icc hover:text-white transition-colors font-montserrat font-bold text-sm uppercase tracking-widest"
+              >
+                {isExpanded ? (isEs ? 'Ver menos' : 'See less') : (isEs ? 'Ver más' : 'See more')}
+                <span className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`}>
+                  ▼
+                </span>
+              </button>
+            )}
           </div>
 
-          {/* Right - Video/Image */}
-          <div className="relative">
-            <div className="relative aspect-video bg-black rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition-shadow">
-              {/* Video Thumbnail */}
-              {/* <Image
-                src="https://www.amchamspain.com/data/webp/thumbnail545-69ebe10a22036d026815bd0a6492f362.webp"
-                alt="IndSpain Chamber"
-                fill
-                className="object-cover hover:opacity-80 transition-opacity cursor-pointer"
-              /> */}
-              
-              {/* Play Button */}
-              <button className="absolute inset-0 flex items-center justify-center group">
-                <div className="w-16 h-16 bg-naranja-icc rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <span className="text-white text-2xl ml-1">▶</span>
-                </div>
-              </button>
+          {/* Right - Video (only if videoUrl exists) */}
+          {hasVideo && (
+            <div className="relative">
+              <div className="relative aspect-video bg-black rounded-lg overflow-hidden shadow-xl hover:shadow-2xl transition-shadow">
+                <iframe
+                  src={data.videoUrl}
+                  className="absolute inset-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </section>

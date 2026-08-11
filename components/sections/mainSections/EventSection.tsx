@@ -19,16 +19,6 @@ export function EventSection({ events }: { events: EventItem[] }) {
   const { language } = useLanguage()
   const [showPast, setShowPast] = useState(false)
 
-  // const events: EventItem[] = [
-  //   { id: 1, date: '2026-07-08', type: 'Networking', title: 'Young Leaders Breakfast', location: 'Madrid', slug: 'young-leaders-breakfast' },
-  //   { id: 2, date: '2026-06-24', type: 'Committee', title: 'Digital Economy & Tech Committee', location: 'Barcelona', slug: 'digital-economy-tech' },
-  //   { id: 3, date: '2026-06-12', type: 'Annual Summit', title: 'India–Spain Economic Forum 2026', location: 'Hotel Ritz, Madrid', slug: 'economic-forum-2026' },
-  //   { id: 4, date: '2026-05-07', type: 'Committee', title: 'Industry, Energy and Competitiveness Committee Meeting', location: 'Kyndryl headquarters, Madrid', slug: 'industry-energy' },
-  //   { id: 5, date: '2026-04-23', type: 'Committee', title: 'People, Talent and Corporate Culture Committee Meeting', location: 'Madrid, Madrid', slug: 'people-talent' },
-  //   { id: 6, date: '2026-04-16', type: 'Assembly', title: 'Board of Directors – General Assembly', location: 'Barcelona', slug: 'general-assembly' },
-  //   { id: 7, date: '2026-04-15', type: 'YLN', title: 'AmChamYLN: The Strategy is People', location: 'Madrid', slug: 'strategy-is-people' },
-  // ]
-
   const today = new Date()
   today.setHours(0, 0, 0, 0)
 
