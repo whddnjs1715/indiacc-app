@@ -16,6 +16,7 @@ import { membershipPageType } from './membershipPageType'
 import { becomeMemberPageType } from './becomeMemberPageType'
 import { membersListPageType } from './membersListPageType'
 import { newsPageType } from './newsPageType'
+import { contactPageType } from './contactPageType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
   boardMemberType,
@@ -34,4 +35,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   becomeMemberPageType,
   membersListPageType,
   newsPageType,
+  contactPageType
 ]

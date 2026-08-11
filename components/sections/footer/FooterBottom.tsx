@@ -3,9 +3,40 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useLanguage } from '@/context/LanguageContext'
+import { getContactPage } from '@/lib/sanity'
+import { useState, useEffect } from 'react'
+
+interface ContactData {
+  heroImageUrl?: string
+  heroTitle?: string
+  heroTitleEs?: string
+  subTitle?: string
+  subTitleEs?: string
+  address?: string
+  addressEs?: string
+  phone1?: string
+  phone2?: string
+  email?: string
+  officeHoursDays?: string
+  officeHoursDaysEs?: string
+  officeHoursTime?: string
+  mapEmbedUrl?: string
+}
 
 export function FooterBottom() {
   const { t, language } = useLanguage()
+  const isEs = language === 'es'
+  const [data, setData] = useState<ContactData | null>(null)
+
+  useEffect(() => {
+    getContactPage().then(setData).catch(console.error)
+  }, [])
+
+  const address = isEs && data?.addressEs ? data.addressEs : data?.address
+  const phone = data?.phone1
+  const email = data?.email
+
+  if(!data) return null
 
   return (
     <div className="bg-azul-marino text-white py-16">
@@ -33,13 +64,12 @@ export function FooterBottom() {
             </h4>
             <div className="text-sm text-gray-300 leading-relaxed space-y-1">
               <p className="font-montserrat font-semibold text-white">Madrid</p>
-              <p>Av. de Pío XII, 30</p>
-              <p>28016 Madrid, Spain</p>
+              <p>{address}</p>
               <a href="tel:+34911234567" className="block text-naranja-icc hover:text-white transition-colors">
-                +34 91 123 4567
+                {phone}
               </a>
               <a href="mailto:indiacc2024@gmail.com" className="block text-naranja-icc hover:text-white transition-colors">
-                indiacc2024@gmail.com
+                {email}
               </a>
             </div>
           </div>

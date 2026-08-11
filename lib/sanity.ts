@@ -266,3 +266,22 @@ export async function getNewsHero() {
     subTitleEs
   }`)
 }
+
+export async function getContactPage() {
+  return await client.fetch(`*[_type == "contactPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs,
+    subTitle,
+    subTitleEs,
+    address,
+    addressEs,
+    phone1,
+    phone2,
+    email,
+    officeHoursDays,
+    officeHoursDaysEs,
+    officeHoursTime,
+    mapEmbedUrl
+  }`)
+}
