@@ -29,12 +29,9 @@ export function AboutSection() {
 
   useEffect(() => {
     getSpainIndiaDotImg().then((docs) => {
-      if (docs.length > 0) {
-        setBgImage(docs[0].imageUrl)
-      }
-    })
+      setBgImage(docs.imageUrl ?? EMPTY_STRING)
+    }).catch(console.error)
     getAboutSection().then((info) => {
-      console.log('info', info)
       setData(info)
     }).catch(console.error)
   }, [])

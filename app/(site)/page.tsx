@@ -1,5 +1,5 @@
 import { MainPage } from "@/components/pages/main"
-import { getAllEvents, getMainPageLogos, getSpainIndiaDotImg } from "@/lib/sanity"
+import { getAllEvents, getMainPageLogos } from "@/lib/sanity"
 
 export default async function Home() {
   const events = await getAllEvents()

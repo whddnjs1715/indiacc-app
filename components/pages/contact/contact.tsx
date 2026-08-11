@@ -31,7 +31,6 @@ export function ContactPage() {
     setLoading(true)
     setError(false)
     
-    console.log('Form submitted:', formData)
     setSubmitted(true)
     
     try {

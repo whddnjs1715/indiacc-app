@@ -6,18 +6,6 @@ import { useState, useEffect } from 'react'
 import { getMembersListHero } from '@/lib/sanity'
 import { EMPTY_STRING } from '@/lib/constants'
 
-interface Company {
-  name: string
-  url?: string
-}
-
-interface Sector {
-  id: string
-  labelEn: string
-  labelEs: string
-  companies: Company[]
-}
-
 interface MemberCompany {
   _id: string
   name: string
@@ -32,7 +20,7 @@ interface HeroData {
   heroTitleEs?: string
 }
 
-// 섹터 라벨 매핑 (스키마 value → 표시명)
+// Sector label mapping (schema value → name)
 const SECTOR_LABELS: Record<string, { en: string; es: string }> = {
   construction: { en: 'Construction', es: 'Construcción' },
   energy: { en: 'Energy', es: 'Energía' },

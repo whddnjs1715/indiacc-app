@@ -41,10 +41,8 @@ export function Membership() {
 
   useEffect(() => {
     getSpainIndiaDotImg().then((docs) => {
-      if (docs.length > 0) {
-        setBgImage(docs[0].imageUrl)
-      }
-    })
+      setBgImage(docs.imageUrl ?? EMPTY_STRING)
+    }).catch(console.error)
     getMembershipPage().then(setData).catch(console.error)
   }, [])
 

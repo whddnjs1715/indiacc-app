@@ -167,7 +167,7 @@ export async function getAllNews() {
 }
 
 export async function getSpainIndiaDotImg() {
-  return await client.fetch(`*[_type == "spainIndiaDotImg"] {
+  return await client.fetch(`*[_type == "spainIndiaDotImg"][0] {
     title,
     "imageUrl": image.asset->url
   }`)
@@ -254,5 +254,15 @@ export async function getMembersListHero() {
     "heroImageUrl": heroImage.asset->url,
     heroTitle,
     heroTitleEs
+  }`)
+}
+
+export async function getNewsHero() {
+  return await client.fetch(`*[_type == "newsPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs,
+    subTitle,
+    subTitleEs
   }`)
 }

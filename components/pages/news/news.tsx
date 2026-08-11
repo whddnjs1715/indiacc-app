@@ -2,6 +2,9 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
+import { useState, useEffect } from 'react'
+import { getNewsHero } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface NewsArticle {
   _id: string
@@ -16,6 +19,14 @@ interface NewsArticle {
   externalUrl?: string
 }
 
+interface HeroData {
+  heroImageUrl?: string
+  heroTitle?: string
+  heroTitleEs?: string
+  subTitle?: string
+  subTitleEs?: string
+}
+
 export function NewsPage({ articles }: { articles: NewsArticle[] }) {
   const { language } = useLanguage()
   const isEs = language === 'es'
@@ -25,6 +36,16 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
     month: 'long',
     day: 'numeric',
   })
+  const [hero, setHero] = useState<HeroData | null>(null)
+
+  useEffect(() => {
+    getNewsHero().then(setHero).catch(console.error)
+  }, [])
+
+  if(!hero) return null
+
+  const heroTitle = isEs && hero?.heroTitleEs ? hero.heroTitleEs : hero?.heroTitle
+  const subTitle = isEs && hero?.subTitleEs ? hero.subTitleEs : hero?.subTitle
 
   return (
     <div>
@@ -32,7 +53,7 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <Image
-            src="/newsbanner_bg.jpg"
+            src={hero.heroImageUrl ?? EMPTY_STRING}
             alt="newsHero"
             fill
             className="object-cover"
@@ -42,12 +63,10 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {isEs ? 'Noticias' : 'News'}
+            {heroTitle}
           </h1>
           <p className="font-open-sans text-lg md:text-xl text-gray-200 max-w-2xl">
-            {isEs
-              ? 'Manténgase actualizado con las últimas noticias e información'
-              : 'Stay updated with the latest news and information'}
+            {subTitle}
           </p>
         </div>
       </section>
@@ -59,7 +78,7 @@ export function NewsPage({ articles }: { articles: NewsArticle[] }) {
             {isEs ? 'Últimas Noticias' : 'Latest News'}
           </h2>
 
-{articles.length === 0 ? (
+          {articles.length === 0 ? (
             <p className="font-open-sans text-gray-500 text-center">
               {isEs ? 'Pronto publicaremos noticias.' : 'News will be published soon.'}
             </p>
