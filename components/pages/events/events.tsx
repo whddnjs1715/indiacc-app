@@ -4,8 +4,8 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { EventGrid } from './EventGrid'
 import { useEffect, useState } from 'react'
-import { getSpainIndiaDotImg } from '@/lib/sanity'
 import { EMPTY_STRING } from '@/lib/constants'
+import { getEventsPageHero } from '@/lib/sanity'
 
 interface EventItem {
   _id: string
@@ -19,17 +19,25 @@ interface EventItem {
   imageUrl?: string
 }
 
+interface HeroData {
+  heroImageUrl?: string
+  heroTitle?: string
+  heroTitleEs?: string
+}
+
 export function EventsPage({ events }: { events: EventItem[] }) {
   const { t } = useLanguage()  
-  const [bgImage, setBgImage] = useState<string | null>(null)
+  const { language } = useLanguage()
+  const isEs = language === 'es'
+  const [hero, setHero] = useState<HeroData | null>(null)
 
   useEffect(() => {
-    getSpainIndiaDotImg().then((docs) => {
-      if (docs.length > 0) {
-        setBgImage(docs[0].imageUrl)
-      }
-    })
+    getEventsPageHero().then(setHero).catch(console.error)
   }, [])
+
+  if(!hero) return null
+
+  const heroTitle = isEs && hero?.heroTitleEs ? hero.heroTitleEs : hero?.heroTitle
 
   return (
     <div>
@@ -40,7 +48,7 @@ export function EventsPage({ events }: { events: EventItem[] }) {
             className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
         >
             <Image
-                src="/eventsbanner_bg.jpg"
+                src={hero.heroImageUrl ?? EMPTY_STRING}
                 alt='aboutSectionImg'
                 fill
                 className="object-cover"
@@ -52,45 +60,10 @@ export function EventsPage({ events }: { events: EventItem[] }) {
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {t('events.logo')}
+            {heroTitle}
           </h1>
         </div>
       </section>
-
-      {/* Text Section */}
-      <section className="relative py-16 md:py-24 overflow-hidden">
-        {/* Background Image with Parallax */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url(${bgImage ?? EMPTY_STRING})`,
-            backgroundAttachment: 'fixed',
-          }}
-        >
-          {/* Overlay */}
-          <div className="absolute inset-0 bg-opacity-40" />
-        </div>
-        {/* Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              Events Intro
-            </h2>
-            <div className="font-open-sans text-base md:text-lg leading-relaxed">
-              <p className="mb-4 text-black">
-                Events Intro TextEvents IntroEvents IntroEvents IntroEvents IntroEvents Intro
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Calendar Section */}
-      {/* <section className="py-16 md:py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 md:px-12">
-          <SimpleCalendar />
-        </div>
-      </section> */}
 
       {/* Events Grid */}
       <EventGrid events={events} />

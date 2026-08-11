@@ -120,7 +120,7 @@ export function MembersPage() {
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {t('members.logo')}
+            {t('members.logo')}22
           </h1>
         </div>
       </section>

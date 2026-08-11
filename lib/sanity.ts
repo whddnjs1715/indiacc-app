@@ -211,3 +211,32 @@ export async function getIndoSpanishTies() {
     sectors[]{ name, nameEs }
   }`)
 }
+
+export async function getEventsPageHero() {
+  return await client.fetch(`*[_type == "eventsPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs
+  }`)
+}
+
+export async function getMembershipPage() {
+  return await client.fetch(`*[_type == "membershipPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs,
+    sectionTitle,
+    sectionTitleEs,
+    "backgroundImageUrl": backgroundImage.asset->url,
+    paragraphs[]{ text, textEs },
+    benefitsTitle,
+    benefitsTitleEs,
+    benefits[]{
+      "iconUrl": icon.asset->url,
+      title,
+      titleEs,
+      description,
+      descriptionEs
+    }
+  }`)
+}

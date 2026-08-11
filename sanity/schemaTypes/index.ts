@@ -11,6 +11,8 @@ import { spainIndiaDotImgType } from './spainIndiaDotImgType'
 import { aboutSectionType } from './aboutSectionType'
 import { aboutPageType } from './aboutPageType'
 import { indoSpanishTiesType } from './indoSpanishTiesType'
+import { eventsPageType } from './eventsPageType'
+import { membershipPageType } from './membershipPageType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
   boardMemberType,
@@ -24,4 +26,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   aboutSectionType,
   aboutPageType,
   indoSpanishTiesType,
+  eventsPageType,
+  membershipPageType,
 ]
