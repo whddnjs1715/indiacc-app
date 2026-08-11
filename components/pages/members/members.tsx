@@ -3,7 +3,7 @@
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
-import { getDocumentsByCategory } from '@/lib/sanity'
+import { getDocumentsByCategory, getBecomeMemberHero } from '@/lib/sanity'
 import { EMPTY_STRING } from '@/lib/constants'
 
 interface DownloadDoc {
@@ -13,6 +13,12 @@ interface DownloadDoc {
   file: { asset: { url: string } }
 }
 
+interface HeroData {
+  heroImageUrl?: string
+  heroTitle?: string
+  heroTitleEs?: string
+}
+
 export function MembersPage() {
   const { t, language } = useLanguage()
   const isEs = language === 'es'
@@ -20,6 +26,7 @@ export function MembersPage() {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
+  const [hero, setHero] = useState<HeroData | null>(null)
 
   const [formData, setFormData] = useState({
     membershipType: EMPTY_STRING,
@@ -99,7 +106,13 @@ export function MembersPage() {
     getDocumentsByCategory('membership')
       .then(setMembershipDocs)
       .catch(console.error)
+
+    getBecomeMemberHero().then(setHero).catch(console.error)
   }, [])
+
+  if(!hero) return null
+
+  const heroTitle = isEs && hero?.heroTitleEs ? hero.heroTitleEs : hero?.heroTitle
 
   return (
     <div>
@@ -110,7 +123,7 @@ export function MembersPage() {
           className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
         >
           <Image
-            src="/membersbanner_bg.jpeg"
+            src={hero.heroImageUrl ?? EMPTY_STRING}
             alt="aboutSectionImg"
             fill
             className="object-cover"
@@ -120,7 +133,7 @@ export function MembersPage() {
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {t('members.logo')}22
+            {heroTitle}
           </h1>
         </div>
       </section>

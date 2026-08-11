@@ -2,7 +2,9 @@
 
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { getMembersListHero } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface Company {
   name: string
@@ -22,6 +24,12 @@ interface MemberCompany {
   sector: string
   url?: string
   logoUrl?: string
+}
+
+interface HeroData {
+  heroImageUrl?: string
+  heroTitle?: string
+  heroTitleEs?: string
 }
 
 // 섹터 라벨 매핑 (스키마 value → 표시명)
@@ -48,6 +56,15 @@ export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
   const displayed = activeSector
     ? companies.filter((c) => c.sector === activeSector)
     : companies
+  const [hero, setHero] = useState<HeroData | null>(null)
+
+  useEffect(() => {
+    getMembersListHero().then(setHero).catch(console.error)
+  }, [])
+
+  if(!hero) return null
+
+  const heroTitle = isEs && hero?.heroTitleEs ? hero.heroTitleEs : hero?.heroTitle
 
   return (
     <div>
@@ -56,7 +73,7 @@ export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <div className="absolute inset-0 bg-black bg-opacity-40" />
           <Image
-            src="/membersbanner_bg.jpeg"
+            src={hero.heroImageUrl ?? EMPTY_STRING}
             alt="membersHero"
             fill
             className="object-cover"
@@ -65,7 +82,7 @@ export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {isEs ? 'Lista de Socios' : 'List of Partners'}
+            {heroTitle}
           </h1>
         </div>
       </section>

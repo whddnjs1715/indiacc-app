@@ -13,6 +13,8 @@ import { aboutPageType } from './aboutPageType'
 import { indoSpanishTiesType } from './indoSpanishTiesType'
 import { eventsPageType } from './eventsPageType'
 import { membershipPageType } from './membershipPageType'
+import { becomeMemberPageType } from './becomeMemberPageType'
+import { membersListPageType } from './membersListPageType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
   boardMemberType,
@@ -28,4 +30,6 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   indoSpanishTiesType,
   eventsPageType,
   membershipPageType,
+  becomeMemberPageType,
+  membersListPageType,
 ]

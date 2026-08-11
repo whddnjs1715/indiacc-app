@@ -240,3 +240,19 @@ export async function getMembershipPage() {
     }
   }`)
 }
+
+export async function getBecomeMemberHero() {
+  return await client.fetch(`*[_type == "becomeMemberPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs
+  }`)
+}
+
+export async function getMembersListHero() {
+  return await client.fetch(`*[_type == "membersListPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs
+  }`)
+}
