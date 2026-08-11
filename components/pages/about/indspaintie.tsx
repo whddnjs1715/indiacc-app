@@ -5,10 +5,38 @@ import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { getSpainIndiaDotImg } from '@/lib/sanity'
 import { EMPTY_STRING } from '@/lib/constants'
+import { getIndoSpanishTies } from '@/lib/sanity'
+
+interface Paragraph {
+  text?: string
+  textEs?: string
+}
+
+interface Sector {
+  name?: string
+  nameEs?: string
+}
+
+interface TiesData {
+  heroImageUrl?: string
+  heroTitle?: string
+  heroTitleEs?: string
+  sectionTitle?: string
+  sectionTitleEs?: string
+  backgroundImageUrl?: string
+  paragraphs?: Paragraph[]
+  sectorsTitle?: string
+  sectorsTitleEs?: string
+  sectorsIntro?: string
+  sectorsIntroEs?: string
+  sectors?: Sector[]
+}
 
 export function IndoSpanishTiesPage() {
   const { language } = useLanguage()
+  const isEs = language === 'es'
   const [bgImage, setBgImage] = useState<string | null>(null)
+  const [data, setData] = useState<TiesData | null>(null)
 
   useEffect(() => {
     getSpainIndiaDotImg().then((docs) => {
@@ -16,7 +44,17 @@ export function IndoSpanishTiesPage() {
         setBgImage(docs[0].imageUrl)
       }
     })
+    getIndoSpanishTies().then(setData).catch(console.error)
   }, [])
+  
+  if (!data) return null
+
+  const heroTitle = isEs && data.heroTitleEs ? data.heroTitleEs : data.heroTitle
+  const sectionTitle = isEs && data.sectionTitleEs ? data.sectionTitleEs : data.sectionTitle
+  const sectorsTitle = isEs && data.sectorsTitleEs ? data.sectorsTitleEs : data.sectorsTitle
+  const sectorsIntro = isEs && data.sectorsIntroEs ? data.sectorsIntroEs : data.sectorsIntro
+  const paragraphs = data.paragraphs ?? []
+  const sectors = data.sectors ?? []
 
   return (
     <div>
@@ -24,7 +62,7 @@ export function IndoSpanishTiesPage() {
       <section className="relative h-[42vh] sm:h-[49vh] md:h-[56vh] lg:h-[70vh] overflow-hidden">
         <div className="absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full">
           <Image
-            src="https://www.amchamspain.com/data/webp/advocacy-ret2923-b694dd717820137c2b068053b8e450f3.webp"
+            src={data.heroImageUrl ?? EMPTY_STRING}
             alt="tiesHero"
             fill
             className="object-cover"
@@ -34,7 +72,7 @@ export function IndoSpanishTiesPage() {
         </div>
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-Spanish Ties'}
+            {heroTitle}
           </h1>
         </div>
       </section>
@@ -56,47 +94,34 @@ export function IndoSpanishTiesPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              Bilateral relationship
+              {sectionTitle ?? EMPTY_STRING}
             </h2>
             <div className="font-open-sans text-base md:text-lg leading-relaxed">
-              <p className="mb-4 text-black">
-                India and Spain established diplomatic relations in 1956, followed in 1958
-                by the opening of Spain's resident embassy in New Delhi. The relationship has since
-                been reinforced through key milestones such as the 2012 Royal Visit to India and, most
-                recently, the Spain-India Dual Year in 2026 — marking the 70th anniversary of bilateral
-                relations and structured around three strategic pillars: Culture, Tourism and Artificial
-                Intelligence.
-              </p>
-              <p className="mb-4 text-black">
-                At the same time, Indian companies are showing a growing interest in expanding into
-                Europe, a market where Spain offers a privileged geographical position and serves as an
-                ideal gateway.
-                ICC was created to accelerate this connection, turning potential opportunities into real
-                partnerships with high mutual benefits.
-              </p>
+              {paragraphs.map((para, index) => {
+                const text = isEs && para.textEs ? para.textEs : para.text
+                return (
+                  <p key={index} className="mb-4 text-black">
+                    {text}
+                  </p>
+                )
+              })}
+              
               {/* Strategic Sectors */}
               <h3 className="font-montserrat font-bold text-xl md:text-2xl text-azul-marino mt-8 mb-4">
-                Strategic Sectors
+                {sectorsTitle ?? EMPTY_STRING}
               </h3>
               <p className="mb-4 text-black">
-                We focus on key high-impact global sectors, including:
+                {sectorsIntro ?? EMPTY_STRING}
               </p>
               <ul className="space-y-2 text-black">
-                <li className="flex items-center justify-center gap-2">
-                  <span className="text-naranja-icc">●</span> Technology & AI
-                </li>
-                <li className="flex items-center justify-center gap-2">
-                  <span className="text-naranja-icc">●</span> International Trade
-                </li>
-                <li className="flex items-center justify-center gap-2">
-                  <span className="text-naranja-icc">●</span> Energy & Sustainability
-                </li>
-                <li className="flex items-center justify-center gap-2">
-                  <span className="text-naranja-icc">●</span> Infrastructure
-                </li>
-                <li className="flex items-center justify-center gap-2">
-                  <span className="text-naranja-icc">●</span> Startups & Innovation
-                </li>
+                {sectors.map((sector, index) => {
+                  const name = isEs && sector.nameEs ? sector.nameEs : sector.name
+                  return (
+                    <li key={index} className="flex items-center justify-center gap-2">
+                      <span className="text-naranja-icc">●</span> {name}
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           </div>

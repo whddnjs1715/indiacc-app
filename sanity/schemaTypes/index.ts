@@ -10,6 +10,7 @@ import { newsType } from './newsType'
 import { spainIndiaDotImgType } from './spainIndiaDotImgType'
 import { aboutSectionType } from './aboutSectionType'
 import { aboutPageType } from './aboutPageType'
+import { indoSpanishTiesType } from './indoSpanishTiesType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
   boardMemberType,
@@ -22,4 +23,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   spainIndiaDotImgType,
   aboutSectionType,
   aboutPageType,
+  indoSpanishTiesType,
 ]

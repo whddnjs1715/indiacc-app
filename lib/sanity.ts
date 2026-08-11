@@ -194,3 +194,20 @@ export async function getAboutPage() {
     paragraphs[]{ text, textEs }
   }`)
 }
+
+export async function getIndoSpanishTies() {
+  return await client.fetch(`*[_type == "indoSpanishTies"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs,
+    sectionTitle,
+    sectionTitleEs,
+    "backgroundImageUrl": backgroundImage.asset->url,
+    paragraphs[]{ text, textEs },
+    sectorsTitle,
+    sectorsTitleEs,
+    sectorsIntro,
+    sectorsIntroEs,
+    sectors[]{ name, nameEs }
+  }`)
+}
