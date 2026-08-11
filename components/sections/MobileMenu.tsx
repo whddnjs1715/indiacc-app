@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 import { getDocumentsByCategory } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface MobileMenuProps {
   isOpen: boolean
@@ -71,7 +72,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
         <button
           onClick={() => toggleMenu(submenu)}
           className={`text-xl sm:text-2xl md:text-3xl font-montserrat font-bold w-full transition-colors text-white ${
-            isActive ? '' : 'hover:text-naranja-icc'
+            isActive ? EMPTY_STRING : 'hover:text-naranja-icc'
           }`}
         >
           {label}

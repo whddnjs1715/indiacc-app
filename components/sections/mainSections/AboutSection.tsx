@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import { useEffect, useState } from 'react'
 import { getSpainIndiaDotImg } from '@/lib/sanity'
 import { getAboutSection } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface Paragraph {
   text?: string
@@ -52,7 +53,7 @@ export function AboutSection() {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `url(${bgImage ?? ''})`,
+          backgroundImage: `url(${bgImage ?? EMPTY_STRING})`,
           backgroundAttachment: 'fixed',
         }}
       >
@@ -90,7 +91,7 @@ export function AboutSection() {
                 className="mt-6 inline-flex items-center gap-2 text-naranja-icc hover:text-white transition-colors font-montserrat font-bold text-sm uppercase tracking-widest"
               >
                 {isExpanded ? (isEs ? 'Ver menos' : 'See less') : (isEs ? 'Ver más' : 'See more')}
-                <span className={`transition-transform ${isExpanded ? 'rotate-180' : ''}`}>
+                <span className={`transition-transform ${isExpanded ? 'rotate-180' : EMPTY_STRING}`}>
                   ▼
                 </span>
               </button>

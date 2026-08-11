@@ -3,15 +3,16 @@
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useState } from 'react'
+import { EMPTY_STRING } from '@/lib/constants'
 
 export function ContactPage() {
   const { language } = useLanguage()
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    subject: '',
-    message: '',
+    name: EMPTY_STRING,
+    email: EMPTY_STRING,
+    phone: EMPTY_STRING,
+    subject: EMPTY_STRING,
+    message: EMPTY_STRING,
   })
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -46,7 +47,7 @@ export function ContactPage() {
         setSubmitted(true)
         // reload after 3seconds
         setTimeout(() => {
-          setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+          setFormData({ name: EMPTY_STRING, email: EMPTY_STRING, phone: EMPTY_STRING, subject: EMPTY_STRING, message: EMPTY_STRING })
           setSubmitted(false)
         }, 3000)
       } else {

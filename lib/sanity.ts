@@ -182,3 +182,15 @@ export async function getAboutSection() {
     videoUrl
   }`)
 }
+
+export async function getAboutPage() {
+  return await client.fetch(`*[_type == "aboutPage"][0] {
+    "heroImageUrl": heroImage.asset->url,
+    heroTitle,
+    heroTitleEs,
+    sectionTitle,
+    sectionTitleEs,
+    "backgroundImageUrl": backgroundImage.asset->url,
+    paragraphs[]{ text, textEs }
+  }`)
+}

@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { getSpainIndiaDotImg } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 export function Membership() {
   const { language } = useLanguage()
@@ -92,7 +93,7 @@ export function Membership() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url(${bgImage ?? ''})`,
+            backgroundImage: `url(${bgImage ?? EMPTY_STRING})`,
             backgroundAttachment: 'fixed',
           }}
         >

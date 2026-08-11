@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { getDocumentsByCategory } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface DownloadDoc {
   _id: string
@@ -21,21 +22,21 @@ export function MembersPage() {
   const [error, setError] = useState(false)
 
   const [formData, setFormData] = useState({
-    membershipType: '',
-    company: '',
-    name: '',
-    role: '',
-    phone: '',
-    email: '',
-    city: '',
-    zip: '',
-    address: '',
-    companyPhone: '',
-    website: '',
-    description: '',
-    sector: '',
-    howFound: '',
-    interests: '',
+    membershipType: EMPTY_STRING,
+    company: EMPTY_STRING,
+    name: EMPTY_STRING,
+    role: EMPTY_STRING,
+    phone: EMPTY_STRING,
+    email: EMPTY_STRING,
+    city: EMPTY_STRING,
+    zip: EMPTY_STRING,
+    address: EMPTY_STRING,
+    companyPhone: EMPTY_STRING,
+    website: EMPTY_STRING,
+    description: EMPTY_STRING,
+    sector: EMPTY_STRING,
+    howFound: EMPTY_STRING,
+    interests: EMPTY_STRING,
     acceptBylaws: false,
   })
 

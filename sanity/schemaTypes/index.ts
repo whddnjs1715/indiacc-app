@@ -9,6 +9,7 @@ import { honoraryCommissionerType } from './honoraryCommissionerType'
 import { newsType } from './newsType'
 import { spainIndiaDotImgType } from './spainIndiaDotImgType'
 import { aboutSectionType } from './aboutSectionType'
+import { aboutPageType } from './aboutPageType'
  
 export const schemaTypes: SchemaTypeDefinition[] = [
   boardMemberType,
@@ -20,4 +21,5 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   newsType,
   spainIndiaDotImgType,
   aboutSectionType,
+  aboutPageType,
 ]

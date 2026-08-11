@@ -3,6 +3,7 @@
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useState } from 'react'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface BoardMember {
   _id: string
@@ -55,14 +56,14 @@ function MemberCard({ member, reverse }: { member: BoardMember; reverse: boolean
         {(member.company || member.companyPosition) && (
           <p className="font-open-sans text-sm text-naranja-icc mb-4">
             {member.companyPosition}
-            {member.companyPosition && member.company ? ', ' : ''}
+            {member.companyPosition && member.company ? ', ' : EMPTY_STRING}
             {member.company}
           </p>
         )}
 
         {bio && (
           <>
-            <p className={`font-open-sans text-gray-700 leading-relaxed ${expanded ? '' : 'line-clamp-3'}`}>
+            <p className={`font-open-sans text-gray-700 leading-relaxed ${expanded ? EMPTY_STRING : 'line-clamp-3'}`}>
               {bio}
             </p>
 
@@ -74,10 +75,10 @@ function MemberCard({ member, reverse }: { member: BoardMember; reverse: boolean
 
             <button
               onClick={() => setExpanded(!expanded)}
-              className={`mt-4 w-10 h-10 border border-gray-300 flex items-center justify-center hover:border-naranja-icc hover:text-naranja-icc transition-colors text-gray-500 ${reverse ? 'md:ml-auto' : ''}`}
+              className={`mt-4 w-10 h-10 border border-gray-300 flex items-center justify-center hover:border-naranja-icc hover:text-naranja-icc transition-colors text-gray-500 ${reverse ? 'md:ml-auto' : EMPTY_STRING}`}
               aria-label={expanded ? 'Show less' : 'Show more'}
             >
-              <span className={`inline-block transition-transform ${expanded ? 'rotate-180' : ''}`}>v</span>
+              <span className={`inline-block transition-transform ${expanded ? 'rotate-180' : EMPTY_STRING}`}>v</span>
             </button>
           </>
         )}

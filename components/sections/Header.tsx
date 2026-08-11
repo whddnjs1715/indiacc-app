@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { MobileMenu } from './MobileMenu'
 import { getDocumentsByCategory } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface DownloadDoc {
   _id: string
@@ -117,7 +118,7 @@ export function Header() {
 
       {/* ===== MAIN BAR ===== */}
         <div 
-          className={`transition-all ${menuOpen ? 'backdrop-blur-xl' : ''}`}
+          className={`transition-all ${menuOpen ? 'backdrop-blur-xl' : EMPTY_STRING}`}
           style={
             menuOpen 
               ? {
@@ -232,17 +233,17 @@ export function Header() {
                     <span className={`w-6 h-0.5 transition-all duration-300 origin-center ${
                       menuOpen ? 'bg-white' : 'bg-azul-marino'
                     } ${
-                      menuOpen ? 'rotate-45 translate-y-2' : ''
+                      menuOpen ? 'rotate-45 translate-y-2' : EMPTY_STRING
                     }`}></span>
                     <span className={`w-6 h-0.5 transition-all duration-300 ${
                       menuOpen ? 'bg-white' : 'bg-azul-marino'
                     } ${
-                      menuOpen ? 'opacity-0' : ''
+                      menuOpen ? 'opacity-0' : EMPTY_STRING
                     }`}></span>
                     <span className={`w-6 h-0.5 transition-all duration-300 origin-center ${
                       menuOpen ? 'bg-white' : 'bg-azul-marino'
                     } ${
-                      menuOpen ? '-rotate-45 -translate-y-1' : ''
+                      menuOpen ? '-rotate-45 -translate-y-1' : EMPTY_STRING
                     }`}></span>
                   </div>
                   <span className={`text-xs font-bold tracking-widest ${

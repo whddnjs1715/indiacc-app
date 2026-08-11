@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { EventGrid } from './EventGrid'
 import { useEffect, useState } from 'react'
 import { getSpainIndiaDotImg } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface EventItem {
   _id: string
@@ -62,7 +63,7 @@ export function EventsPage({ events }: { events: EventItem[] }) {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url(${bgImage ?? ''})`,
+            backgroundImage: `url(${bgImage ?? EMPTY_STRING})`,
             backgroundAttachment: 'fixed',
           }}
         >

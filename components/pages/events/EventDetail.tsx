@@ -4,6 +4,7 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface AgendaItem {
   time?: string
@@ -96,7 +97,7 @@ export function EventDetail({ event }: EventDetailProps) {
   })
 
   const timeRange = event.startTime
-    ? `${event.startTime}${event.endTime ? ` – ${event.endTime}` : ''}`
+    ? `${event.startTime}${event.endTime ? ` – ${event.endTime}` : EMPTY_STRING}`
     : null
 
   const isUpcoming = new Date(event.date).getTime() > Date.now()

@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 import { getHeroSlides, urlFor } from '@/lib/sanity'
 import Image from 'next/image'
+import { EMPTY_STRING } from '@/lib/constants'
 
 interface Slide {
   title: string
@@ -72,7 +73,7 @@ export function HeroSection() {
                 fill
                 className="object-cover"
                 priority={index === 0}
-              /> : ''
+              /> : EMPTY_STRING
             }
             {/* Overlay */}
             <div className="absolute inset-0 bg-opacity-50" />

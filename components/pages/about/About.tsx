@@ -4,9 +4,29 @@ import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { getSpainIndiaDotImg } from '@/lib/sanity'
+import { getAboutPage } from '@/lib/sanity'
+import { EMPTY_STRING } from '@/lib/constants'
+
+interface Paragraph {
+  text?: string
+  textEs?: string
+}
+
+interface AboutPageData {
+  heroImageUrl?: string
+  heroTitle: string
+  heroTitleEs?: string
+  sectionTitle?: string
+  sectionTitleEs?: string
+  backgroundImageUrl?: string
+  paragraphs?: Paragraph[]
+}
 
 export function AboutPage() {
-  const { t } = useLanguage()
+  const { t } = useLanguage() 
+  const { language } = useLanguage()
+  const isEs = language === 'es'
+  const [data, setData] = useState<AboutPageData | null>(null)
   const [bgImage, setBgImage] = useState<string | null>(null)
 
   useEffect(() => {
@@ -15,7 +35,14 @@ export function AboutPage() {
         setBgImage(docs[0].imageUrl)
       }
     })
+    getAboutPage().then(setData).catch(console.error)
   }, [])
+
+  if (!data) return null
+
+  const heroTitle = isEs && data.heroTitleEs ? data.heroTitleEs : data.heroTitle
+  const sectionTitle = isEs && data.sectionTitleEs ? data.sectionTitleEs : data.sectionTitle
+  const paragraphs = data.paragraphs ?? []
 
   return (
     <div>
@@ -26,7 +53,7 @@ export function AboutPage() {
             className={`absolute inset-0 transition-opacity duration-1000 bg-azul-marino opacity-100 w-full`}
         >
             <Image
-                src={'https://www.amchamspain.com/data/webp/advocacy-ret2923-b694dd717820137c2b068053b8e450f3.webp'}
+                src={data.heroImageUrl ?? EMPTY_STRING}
                 alt='aboutSectionImg'
                 fill
                 className="object-cover"
@@ -38,7 +65,7 @@ export function AboutPage() {
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6 md:px-12 z-10">
           <h1 className="font-montserrat font-bold text-4xl md:text-6xl lg:text-7xl text-white mb-4 max-w-4xl leading-tight">
-            {t('about.logo')}
+            {heroTitle}
           </h1>
         </div>
       </section>
@@ -49,7 +76,7 @@ export function AboutPage() {
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `url(${bgImage ?? ''})`,
+            backgroundImage: `url(${bgImage ?? EMPTY_STRING})`,
             backgroundAttachment: 'fixed',
           }}
         >
@@ -60,31 +87,17 @@ export function AboutPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-montserrat text-4xl md:text-5xl mb-6 text-black">
-              The chamber
+              {sectionTitle}
             </h2>
             <div className="font-open-sans text-base md:text-lg leading-relaxed">
-              <p className="mb-4 text-black">
-                The Indian Chamber of Commerce in Spain is the institution representing,
-                within Spanish territory, the business and economic interests shared between India and
-                Spain. It serves as the principal point of reference for companies, institutions and
-                professionals seeking to strengthen commercial, industrial and investment ties between
-                the two countries, and works in close collaboration with the Embassy of India in Spain,
-                as well as with the public administrations and business organizations of both nations.
-                The Chamber provides an institutional structure through which the India-Spain business
-                community can engage, organize and grow, bringing together companies of Indian and
-                Spanish origin operating across a wide range of sectors.
-              </p>
-              <p className="mb-4 text-black">
-                The Chamber's role is best understood within the broader context of the relationship it
-                represents. India and Spain have maintained diplomatic relations since 1956, a bond
-                reinforced over the decades through successive institutional milestones, growing trade
-                flows and, more recently, the 2026 Spain-India Dual Year, marking seventy years of
-                bilateral ties. It is within this long-standing and continuously evolving framework that
-                the Chamber operates, acting as the natural institutional channel through which this
-                relationship translates into concrete opportunities for its members — from facilitating
-                introductions and market access to representing shared business interests before both
-                governments.
-              </p>
+              {paragraphs.map((para, index) => {
+                const text = isEs && para.textEs ? para.textEs : para.text
+                return (
+                  <p key={index} className="mb-4 text-black">
+                    {text}
+                  </p>
+                )
+              })}
             </div>
           </div>
         </div>

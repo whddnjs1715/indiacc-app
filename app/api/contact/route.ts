@@ -1,10 +1,11 @@
 import { Resend } from 'resend'
 import { NextResponse } from 'next/server'
+import { EMPTY_STRING } from '@/lib/constants'
 
 const resend = new Resend(process.env.RESEND_API_KEY)
 
 // Receive email
-const CHAMBER_EMAIL = process.env.RESEND_SEND_EMAIL ?? ''
+const CHAMBER_EMAIL = process.env.RESEND_SEND_EMAIL ?? EMPTY_STRING
 
 // Send email
 const FROM_EMAIL = 'ICC in Spain <onboarding@resend.dev>'
