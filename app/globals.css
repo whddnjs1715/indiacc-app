@@ -50,3 +50,10 @@ p, span, a, button {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@layer base {
+  p {
+    text-align: justify;
+    hyphens: auto;
+  }
+}

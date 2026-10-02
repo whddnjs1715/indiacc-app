@@ -108,14 +108,14 @@ export function IndoSpanishTiesPage() {
               <h3 className="font-montserrat font-bold text-xl md:text-2xl text-azul-marino mt-8 mb-4">
                 {sectorsTitle ?? EMPTY_STRING}
               </h3>
-              <p className="mb-4 text-black">
+              <p className="mb-4 text-black text-center">
                 {sectorsIntro ?? EMPTY_STRING}
               </p>
-              <ul className="space-y-2 text-black">
+              <ul className="space-y-2 text-black w-fit mx-auto">
                 {sectors.map((sector, index) => {
                   const name = isEs && sector.nameEs ? sector.nameEs : sector.name
                   return (
-                    <li key={index} className="flex items-center justify-center gap-2">
+                    <li key={index} className="flex items-center justify-start gap-2">
                       <span className="text-naranja-icc">●</span> {name}
                     </li>
                   )
