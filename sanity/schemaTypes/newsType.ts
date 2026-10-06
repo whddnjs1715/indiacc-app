@@ -16,16 +16,7 @@ export const newsType = defineType({
       name: 'category',
       title: 'Category (EN)',
       type: 'string',
-      options: {
-        list: [
-          { title: 'Trade', value: 'Trade' },
-          { title: 'Technology', value: 'Technology' },
-          { title: 'Culture', value: 'Culture' },
-          { title: 'Events', value: 'Events' },
-          { title: 'Investment', value: 'Investment' },
-          { title: 'Members', value: 'Members' },
-        ],
-      },
+      validation: (rule) => rule.required(),
     }),
     defineField({ name: 'categoryEs', title: 'Category (ES)', type: 'string' }),
     defineField({

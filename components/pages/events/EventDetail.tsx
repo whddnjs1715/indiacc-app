@@ -149,7 +149,6 @@ export function EventDetail({ event }: EventDetailProps) {
         {/* Type */}
         {type && (
           <p className="font-open-sans text-sm text-gray-500 mb-2">
-            {isEs ? 'En' : 'In'}{' '}
             <span className="text-naranja-icc font-bold">{type}</span>
           </p>
         )}
@@ -178,7 +177,7 @@ export function EventDetail({ event }: EventDetailProps) {
 
         {/* Description */}
         {description && (
-          <div className="font-open-sans text-gray-700 text-lg leading-relaxed mb-12 whitespace-pre-line">
+          <div className="font-open-sans text-gray-700 text-lg leading-relaxed mb-12">
             {description}
           </div>
         )}

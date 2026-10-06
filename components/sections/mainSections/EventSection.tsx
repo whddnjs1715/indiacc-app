@@ -42,7 +42,7 @@ export function EventSection({ events }: { events: EventItem[] }) {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
 
         {/* Tabs */}
-        <div className="flex items-center gap-6 mb-12 border-b border-gris-neutro">
+        <div className="flex items-center justify-center gap-6 mb-12 border-b border-gris-neutro">
           <button
             onClick={() => setShowPast(false)}
             className={`pb-4 font-montserrat font-bold text-2xl md:text-3xl transition-colors relative ${
@@ -71,7 +71,7 @@ export function EventSection({ events }: { events: EventItem[] }) {
           </p>
         ) : (
           <div>
-            {list.map((event, index) => (
+            {list.slice(0, 5).map((event, index) => (
               <Link
                 key={event._id}
                 href={`/events/${event.slug}`}

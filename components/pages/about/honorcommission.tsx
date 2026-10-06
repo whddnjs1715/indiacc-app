@@ -48,29 +48,29 @@ function MemberCard({ member, reverse }: { member: BoardMember; reverse: boolean
         </h2>
 
         {position && (
-          <p className="font-montserrat font-bold text-xs uppercase tracking-widest text-azul-marino mt-4 mb-3">
+          <div className="font-montserrat font-bold text-xs uppercase tracking-widest text-azul-marino mt-4 mb-3">
             {position}
-          </p>
+          </div>
         )}
 
         {(member.company || member.companyPosition) && (
-          <p className="font-open-sans text-sm text-naranja-icc mb-4">
+          <div className="font-open-sans text-sm text-naranja-icc mb-4">
             {member.companyPosition}
             {member.companyPosition && member.company ? ', ' : EMPTY_STRING}
             {member.company}
-          </p>
+          </div>
         )}
 
         {bio && (
           <>
-            <p className={`font-open-sans text-gray-700 leading-relaxed ${expanded ? EMPTY_STRING : 'line-clamp-3'}`}>
-              {bio}
-            </p>
+            <a href={`mailto:${member.email}`} className={`font-open-sans text-gray-700 hover:underline leading-relaxed ${expanded ? EMPTY_STRING : 'line-clamp-3'}`}>
+              {member.email}
+            </a>
 
             {member.email && expanded && (
-              <a href={`mailto:${member.email}`} className="block text-naranja-icc text-sm mt-2 hover:underline">
-                {member.email}
-              </a>
+              <p className="block mt-2 ">
+                {bio}
+              </p>
             )}
 
             <button

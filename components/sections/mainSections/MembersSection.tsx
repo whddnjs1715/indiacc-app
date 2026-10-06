@@ -17,8 +17,8 @@ export function MembersSection({ memberLogos }: { memberLogos: MemberLogo[] }) {
     <section className="pb-16 md:pb-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         {/* New Members - Sliding Marquee */}
-        <div>
-          <h3 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino mb-10">
+        <div className=''>
+          <h3 className="font-montserrat font-bold text-3xl md:text-4xl text-azul-marino mb-10 text-center">
             {language === 'es' ? 'Nuevos Miembros' : 'New Members'}
           </h3>
 

@@ -20,21 +20,6 @@ interface HeroData {
   heroTitleEs?: string
 }
 
-// Sector label mapping (schema value → name)
-const SECTOR_LABELS: Record<string, { en: string; es: string }> = {
-  construction: { en: 'Construction', es: 'Construcción' },
-  energy: { en: 'Energy', es: 'Energía' },
-  entertainment: { en: 'Entertainment', es: 'Entretenimiento' },
-  pharma: { en: 'Pharma & Medical', es: 'Farma y Médico' },
-  retail: { en: 'Retail', es: 'Gran Consumo' },
-  it: { en: 'IT / Telecommunications', es: 'IT / Telecomunicaciones' },
-  industry: { en: 'Industry', es: 'Industria' },
-  realestate: { en: 'Real Estate', es: 'Inmobiliaria' },
-  institutions: { en: 'Institutions', es: 'Instituciones' },
-  professional: { en: 'Professional Services', es: 'Servicios Profesionales' },
-  other: { en: 'Other', es: 'Otros' },
-}
-
 export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
   const { language } = useLanguage()
   const isEs = language === 'es'
@@ -104,11 +89,7 @@ export function MembersListPage({ companies }: { companies: MemberCompany[] }) {
                           : 'text-azul-marino hover:text-naranja-icc'
                       }`}
                     >
-                      {SECTOR_LABELS[sectorId]
-                        ? isEs
-                          ? SECTOR_LABELS[sectorId].es
-                          : SECTOR_LABELS[sectorId].en
-                        : sectorId}
+                      {sectorId}
                     </button>
                   </li>
                 ))}
