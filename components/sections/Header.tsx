@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useLanguage } from '@/context/LanguageContext'
 import Image from 'next/image'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { MobileMenu } from './MobileMenu'
 import { getDocumentsByCategory } from '@/lib/sanity'
 import { EMPTY_STRING } from '@/lib/constants'
@@ -29,6 +29,45 @@ export function Header() {
       >
         {label}
       </Link>
+    )
+  }
+
+  function NavDropdown({ label, children }: { label: string; children: React.ReactNode }) {
+    const [open, setOpen] = useState(false)
+    const ref = useRef<HTMLDivElement>(null)
+  
+    useEffect(() => {
+      const close = (e: PointerEvent) => {
+        if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+      }
+      document.addEventListener('pointerdown', close)
+      return () => document.removeEventListener('pointerdown', close)
+    }, [])
+  
+    return (
+      <div
+        ref={ref}
+        className="relative"
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)}
+        onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}
+      >
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="font-montserrat font-bold text-sm sm:text-base md:text-lg text-azul-marino hover:text-naranja-icc transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer"
+        >
+          {label}
+        </button>
+  
+        <div
+          className={`absolute left-0 top-full pt-3 w-56 transition-all duration-200 z-50 ${
+            open ? 'opacity-100 visible' : 'opacity-0 invisible'
+          }`}
+        >
+          <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
+            {children}
+          </div>
+        </div>
+      </div>
     )
   }
 
@@ -155,26 +194,21 @@ export function Header() {
               <div className="hidden lg:flex items-center gap-8">
                 {/* About ICC - Dropdown */}
                 <div className="relative group">
-                  <button className="font-montserrat font-bold text-sm sm:text-base md:text-lg text-azul-marino hover:text-naranja-icc transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer">
-                    {language === 'es' ? 'Acerca de ICC' : 'About ICC'}
-                  </button>
                   {/* Dropdown */}
-                  <div className="absolute left-0 top-full pt-3 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                    <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
-                      <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
-                      <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
-                      <a 
-                        href={bylawsUrl ?? '/bylaws.pdf'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
-                      >
-                        {language === 'es' ? 'Estatutos' : 'Bylaws'}
-                      </a>
-                      <MenuLink href="/about/board-members" label={language === 'es' ? 'Junta Directiva y Equipo' : 'Board Members & Team'} />
-                      <MenuLink href="/about/honorary-commissioners" label={language === 'es' ? 'Comisionados Honorarios' : 'Honorary commissioners'} />
-                    </div>
-                  </div>
+                  <NavDropdown label={language === 'es' ? 'Acerca de ICC' : 'About ICC'}>
+                    <MenuLink href="/about/about-us" label={language === 'es' ? 'Sobre nosotros' : 'About us'} />
+                    <MenuLink href="/about/indo-spanish-ties" label={language === 'es' ? 'Vínculos Indo-Españoles' : 'Indo-spanish Ties'} />
+                    <a
+                      href={bylawsUrl ?? '/bylaws.pdf'}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block px-5 py-3 text-azul-marino hover:bg-gris-neutro hover:text-naranja-icc transition-colors font-open-sans text-sm whitespace-nowrap"
+                    >
+                      {language === 'es' ? 'Estatutos' : 'Bylaws'}
+                    </a>
+                    <MenuLink href="/about/board-members" label={language === 'es' ? 'Junta Directiva y Equipo' : 'Board Members & Team'} />
+                    <MenuLink href="/about/honorary-commissioners" label={language === 'es' ? 'Comisionados Honorarios' : 'Honorary commissioners'} />
+                  </NavDropdown>
                 </div>
 
                 {/* Events - Dropdown */}
@@ -188,19 +222,12 @@ export function Header() {
 
                 {/* Members - Dropdown */}
                 <div className="relative group">
-                  <button className="font-montserrat font-bold text-sm sm:text-base md:text-lg text-azul-marino hover:text-naranja-icc transition-colors whitespace-nowrap flex items-center gap-1 cursor-pointer">
-                    {language === 'es' ? 'Miembros' : 'Members'}
-                    <i className="arrow_carrot-down inline-block text-xs transition-transform group-hover:rotate-180"></i>
-                  </button>
-
                   {/* Dropdown */}
-                  <div className="absolute left-0 top-full pt-3 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                    <div className="bg-white border border-gray-200 rounded-lg shadow-lg overflow-hidden">
-                      <MenuLink href="/members/membership" label={language === 'es' ? 'Membresía' : 'Membership'} />
-                      <MenuLink href="/members/becomemember" label={language === 'es' ? 'Convertirse en Miembro' : 'Become a Member'} />
-                      <MenuLink href="/members/memberlist" label={language === 'es' ? 'Lista de Socios' : 'Member List'} />
-                    </div>
-                  </div>
+                  <NavDropdown label={language === 'es' ? 'Miembros' : 'Members'}>
+                    <MenuLink href="/members/membership" label={language === 'es' ? 'Membresía' : 'Membership'} />
+                    <MenuLink href="/members/becomemember" label={language === 'es' ? 'Convertirse en Miembro' : 'Become a Member'} />
+                    <MenuLink href="/members/memberlist" label={language === 'es' ? 'Lista de Socios' : 'Member List'} />
+                  </NavDropdown>
                 </div>
 
                 {/* News - Dropdown */}
