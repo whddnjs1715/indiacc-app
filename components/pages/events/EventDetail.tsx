@@ -123,7 +123,7 @@ function EventRegistrationForm({
     setError(false)
 
     try {
-      const res = await fetch('/api/event-registration', {
+      const res = await fetch('/api/event', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
