@@ -336,7 +336,7 @@ export function EventDetail({ event }: EventDetailProps) {
         </Link>
 
         {/* Date / Time / Location bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-gris-neutro py-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-y border-gris-neutro py-6 mb-8">
           <div>
             <span className="font-montserrat font-bold text-xs uppercase text-naranja-icc">
               {isEs ? 'Fecha' : 'Date'}
