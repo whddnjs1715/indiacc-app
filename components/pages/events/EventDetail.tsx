@@ -307,19 +307,15 @@ export function EventDetail({ event }: EventDetailProps) {
   const title = isEs && event.titleEs ? event.titleEs : event.title
   const description = isEs && event.descriptionEs ? event.descriptionEs : event.description
   const type = isEs && event.typeEs ? event.typeEs : event.type
-
+  const isUpcoming = new Date(event.date).getTime() > Date.now()
   const formattedDate = new Date(event.date).toLocaleDateString(isEs ? 'es-ES' : 'en-GB', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
   })
-
-  const timeRange = event.startTime
-    ? `${event.startTime}${event.endTime ? ` – ${event.endTime}` : EMPTY_STRING}`
-    : null
-
-  const isUpcoming = new Date(event.date).getTime() > Date.now()
 
   return (
     <div>
@@ -345,16 +341,8 @@ export function EventDetail({ event }: EventDetailProps) {
             <span className="font-montserrat font-bold text-xs uppercase text-naranja-icc">
               {isEs ? 'Fecha' : 'Date'}
             </span>
-            <p className="font-open-sans text-azul-marino mt-1 capitalize">{formattedDate}</p>
+            <p className="font-open-sans text-azul-marino mt-1">{formattedDate}</p>
           </div>
-          {timeRange && (
-            <div>
-              <span className="font-montserrat font-bold text-xs uppercase text-naranja-icc">
-                {isEs ? 'Hora' : 'Time'}
-              </span>
-              <p className="font-open-sans text-azul-marino mt-1">{timeRange}</p>
-            </div>
-          )}
           {event.location && (
             <div>
               <span className="font-montserrat font-bold text-xs uppercase text-naranja-icc">
